@@ -92,7 +92,7 @@
     "workspace/navigator.tsx": "8fc2cfe0ea0ba1a6079f634e0aa337a02ef33bf8421c275951d4bde091696962",
     "workspace/selection-toolbar.tsx": "ddf22cbb6c62cc832ba1bc88d087aa38745a4aaf9cd33919783e3cfd40fb06c2",
     "workspace/sidebar.tsx": "a9f467cecc59d77508838f490f774083da3246afbc2b8a2b8ef3e9868bbc1102",
-    "workspace/stage.tsx": "ea264e5b1e1167b0668fcf1fa0e14f74a03dfcce0d60b3e8fdfee9aeeb5893c9",
+    "workspace/stage.tsx": "2e3e939be2e6bf1f5800bb75d7d4fa36a68e3e3afa00f8a724b374323262564e",
     "workspace/toolbar.tsx": "dd9ca79569085d17d8217f49f7df9a1a75f3ee3fadc8e8d5486fd5d2be21a632",
     "workspace/use-files.ts": "b7391384778ffed3781321b2a3611b8db6fc8d156f8a309841a3489c4e4a64f9",
     "workspace/use-shortcuts.ts": "3931b914ef4b16f8f63a70d1e5f7120923b70609942b7f9025932339426f08c4",

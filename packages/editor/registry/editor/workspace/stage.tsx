@@ -27,7 +27,7 @@ interface EditorStageProps {
     stageViewportRef: CanvasRef<HTMLDivElement>;
     startResize: React.PointerEventHandler<HTMLButtonElement>;
   };
-  sourceRef: React.RefObject<HTMLTextAreaElement | null>;
+  sourceRef: CanvasRef<HTMLTextAreaElement>;
   sourceDraft: string;
   setSourceDraft: (source: string) => void;
   applySource: () => Promise<void>;
