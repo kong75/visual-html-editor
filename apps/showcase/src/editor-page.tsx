@@ -194,12 +194,18 @@ export function EditorPage({ hasUnsavedChanges }: { hasUnsavedChanges: { current
           if (cacheKey.startsWith('slides:')) controllerCacheRef.current.delete(cacheKey);
         }
         setDeckWorkspaceEpoch((current) => current + 1);
+        setShowImportPrompt(false);
         setExportMessage(null);
         const slideCount = imported.deck.slides.length;
         return { message: `Imported ${slideCount} slide${slideCount === 1 ? '' : 's'} from ${file.name}.` };
       }
     };
   }, [controllerState, deckController, deckSnapshot?.dirty, profileId]);
+
+  useEffect(() => {
+    if (!showImportPrompt) return;
+    return controllerState?.controller.on('transactionCommitted', () => setShowImportPrompt(false));
+  }, [controllerState, showImportPrompt]);
 
   const changeProfile = (id: ProfileId) => {
     setExportMessage(null);
@@ -269,8 +275,17 @@ export function EditorPage({ hasUnsavedChanges }: { hasUnsavedChanges: { current
           <div className="editor-page__surface">
             {showImportPrompt && (
               <section className="editor-page__import-prompt" aria-label="Try your own HTML">
-                <div><strong>Try your own HTML</strong><p>Choose an email, learning resource, presentation, or web page. Review compatibility before it replaces the example.</p></div>
-                <button type="button" className="vhe-button" onClick={() => editorRef.current?.openImportPicker()}>Choose HTML file</button>
+                <div>
+                  <strong>Try your own HTML</strong>
+                  <p>Choose Email for templates, Slides for &lt;deck-stage&gt; presentations, or Web for pages and fragments.</p>
+                </div>
+                <label>Import as
+                  <select value={profileId} disabled={pendingEdit === 'source'} onChange={(event) => changeProfile(event.target.value as ProfileId)}>
+                    {profileIds.map((id) => <option key={id} value={id}>{showcaseProfiles[id].shortLabel}</option>)}
+                  </select>
+                </label>
+                <button type="button" className="vhe-button" disabled={pendingEdit === 'source' || isSwitching || controllerState.profileId !== profileId}
+                  onClick={() => editorRef.current?.openImportPicker()}>Choose HTML file</button>
                 <button type="button" className="editor-page__import-dismiss" aria-label="Dismiss import prompt" onClick={() => setShowImportPrompt(false)}>×</button>
               </section>
             )}
