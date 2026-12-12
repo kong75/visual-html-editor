@@ -19,6 +19,22 @@ test('canceling Home keeps a draft and the current document mounted', async ({ p
   await expect(page.getByRole('link', { name: 'Open editor' })).toBeVisible();
 });
 
+test('starts a fresh checkpoint after export and clears old feedback on the next edit', async ({ page }) => {
+  await page.goto('/#/editor?profile=web');
+  await page.getByRole('button', { name: 'Source', exact: true }).click();
+  await page.getByLabel('HTML source').fill('<h1>My report</h1>');
+  await page.getByRole('button', { name: 'Apply', exact: true }).click();
+  await expect(page.getByText('Unsaved changes', { exact: true })).toBeVisible();
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Export HTML' }).click();
+  await download;
+  await expect(page.locator('.editor-page__export')).toBeVisible();
+  await expect(page.getByText('Saved checkpoint')).toBeVisible();
+  await page.getByRole('button', { name: 'Undo', exact: true }).click();
+  await expect(page.locator('.editor-page__export')).toHaveCount(0);
+  await expect(page.getByText('Unsaved changes', { exact: true })).toBeVisible();
+});
+
 test('protects imported work on inactive profiles and allows explicit discard', async ({ page }) => {
   await page.goto('/#/editor?profile=web');
   await page.getByLabel('Import HTML file').setInputFiles({

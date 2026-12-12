@@ -115,6 +115,32 @@ export function EditorPage({ hasUnsavedChanges }: { hasUnsavedChanges: { current
     };
   }, [deckController, hasUnsavedChanges, pendingEdit]);
 
+  useEffect(() => {
+    if (!exportMessage) return;
+    const clear = () => setExportMessage(null);
+    if (pendingEdit) {
+      clear();
+      return;
+    }
+    const timer = window.setTimeout(clear, 3000);
+    const unsubscribe = controllerState?.controller.on('transactionCommitted', clear);
+    const unsubscribeDeck = deckController?.subscribe(clear);
+    return () => {
+      window.clearTimeout(timer);
+      unsubscribe?.();
+      unsubscribeDeck?.();
+    };
+  }, [controllerState, deckController, exportMessage, pendingEdit]);
+
+  const exportDocument = useCallback(() => {
+    if (!controllerState) return;
+    const { controller, profileId } = controllerState;
+    const { html } = controller.getSnapshot();
+    downloadHtml(html, `visual-html-${profileId}.html`);
+    controller.createCheckpoint();
+    setExportMessage(`Exported ${html.length.toLocaleString()} characters of clean source HTML.`);
+  }, [controllerState]);
+
   const exportDeck = useCallback(async () => {
     if (!deckController) return;
     if (controllerState?.profileId === 'slides' && controllerState.slideId) {
@@ -124,6 +150,7 @@ export function EditorPage({ hasUnsavedChanges }: { hasUnsavedChanges: { current
         { recordHistory: false, description: 'Sync slide before export' }
       );
     }
+    const revision = deckController.getSnapshot().revision;
     const deck = deckController.export();
     for (const slide of deck.slides) {
       const controller = await EditorController.create({ html: slide.html, profile: showcaseProfiles.slides.profile });
@@ -132,8 +159,15 @@ export function EditorPage({ hasUnsavedChanges }: { hasUnsavedChanges: { current
         throw new Error(`Export blocked: slide “${slide.title ?? slide.id}” has ${blocking.length} policy issue${blocking.length === 1 ? '' : 's'}. Fix them before exporting the deck.`);
       }
     }
+    if (deckController.getSnapshot().revision !== revision) {
+      throw new Error('The deck changed during export. Export again to include the latest changes.');
+    }
     const html = exportClaudeDesignDeck(deck);
     downloadHtml(html, 'visual-html-deck.html');
+    deckController.createCheckpoint();
+    for (const slide of deck.slides) {
+      controllerCacheRef.current.get(`slides:${slide.id}`)?.createCheckpoint();
+    }
     setExportMessage(`Exported ${deck.slides.length} slides as a standalone HTML deck.`);
   }, [controllerState, deckController]);
 
@@ -231,8 +265,7 @@ export function EditorPage({ hasUnsavedChanges }: { hasUnsavedChanges: { current
               navigationRail={navigationRail}
               workspaceDirty={controllerState.profileId === 'slides' && deckSnapshot?.dirty}
               importAdapter={controllerState.profileId === 'slides' ? deckImportAdapter : undefined}
-              onExportRequest={controllerState.profileId === 'slides' ? exportDeck : undefined}
-              onExport={(html) => setExportMessage(`Exported ${html.length.toLocaleString()} characters of clean source HTML.`)}
+              onExportRequest={controllerState.profileId === 'slides' ? exportDeck : exportDocument}
             />
             {isSwitching && <div className="editor-page__switching" aria-live="polite"><span /> Loading {profileId === 'slides' ? 'slide' : `${selected.shortLabel.toLowerCase()} profile`}…</div>}
           </div>
