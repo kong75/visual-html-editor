@@ -245,6 +245,10 @@ export const VisualHtmlEditor = forwardRef<VisualHtmlEditorHandle, VisualHtmlEdi
     }
   }), [commitPendingEdits, controller, editorSnapshot.profile.capabilities.importHtml, readOnly, sourcePending, textEditing.runtime]);
 
+  const panelProps = workspacePanel
+    ? { id: workspacePanel.id, role: 'tabpanel', 'aria-labelledby': workspacePanel.labelledBy }
+    : {};
+
   return (
     <div className={`vhe-root ${className}`} data-testid="visual-html-editor" data-read-only={readOnly || undefined}>
       <EditorToolbar brandHref={brandHref} documentTitle={documentTitle} toolbarContent={toolbarContent}
@@ -271,7 +275,7 @@ export const VisualHtmlEditor = forwardRef<VisualHtmlEditorHandle, VisualHtmlEdi
       )}
 
       <div className={`vhe-layout${navigationRail ? ' vhe-layout--with-navigation' : ''}`}
-        id={workspacePanel?.id} role={workspacePanel ? 'tabpanel' : undefined} aria-labelledby={workspacePanel?.labelledBy}>
+        {...panelProps}>
         <EditorNavigator navigationRail={navigationRail} selectedKey={selectedKey} outline={outline} elementBehaviorResolvers={elementBehaviorResolvers} />
         <EditorStage documentTitle={documentTitle} mode={mode} readOnly={readOnly} sourcePending={sourcePending}
           cancelSource={() => { setNotice(null); setMode('visual'); }} profile={editorSnapshot.profile}
