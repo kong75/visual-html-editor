@@ -39,6 +39,7 @@ export const VisualHtmlEditor = forwardRef<VisualHtmlEditorHandle, VisualHtmlEdi
   brandHref,
   documentTitle = 'Untitled HTML',
   toolbarContent,
+  workspacePanel,
   navigationRail,
   workspaceDirty = false,
   sidebarHeader,
@@ -269,7 +270,8 @@ export const VisualHtmlEditor = forwardRef<VisualHtmlEditorHandle, VisualHtmlEdi
           restoreFocusRef={htmlImportButtonRef} onDismiss={cancelHtmlImport} onConfirm={confirmHtmlImport} />
       )}
 
-      <div className={`vhe-layout${navigationRail ? ' vhe-layout--with-navigation' : ''}`}>
+      <div className={`vhe-layout${navigationRail ? ' vhe-layout--with-navigation' : ''}`}
+        id={workspacePanel?.id} role={workspacePanel ? 'tabpanel' : undefined} aria-labelledby={workspacePanel?.labelledBy}>
         <EditorNavigator navigationRail={navigationRail} selectedKey={selectedKey} outline={outline} elementBehaviorResolvers={elementBehaviorResolvers} />
         <EditorStage documentTitle={documentTitle} mode={mode} readOnly={readOnly} sourcePending={sourcePending}
           cancelSource={() => { setNotice(null); setMode('visual'); }} profile={editorSnapshot.profile}

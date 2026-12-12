@@ -46,7 +46,7 @@ await editorRef.current?.setSelectedTextStyles(
 const selection = editorRef.current?.getTextSelection();
 ```
 
-Host applications can inject product-specific controls into the top row with `toolbarContent` and contextual inspector content with `sidebarHeader`.
+Host applications can inject product-specific controls into the top row with `toolbarContent` and contextual inspector content with `sidebarHeader`. For a custom tablist, set `workspacePanel={{ id: 'editing-panel', labelledBy: activeTabId }}` and point each tab’s `aria-controls` at `editing-panel`. The workspace becomes a tab panel named by the active tab.
 
 Import `BrandMark` from `@visual-html/react` to reuse the decorative Visual HTML mark in a host shell. It accepts an optional `className`, inherits `currentColor`, and is hidden from assistive technology; give its containing link or button an accessible name when needed.
 

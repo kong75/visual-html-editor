@@ -4,6 +4,7 @@ This project follows semantic versioning once packages are published.
 
 ## Unreleased
 
+- Support keyboard navigation between showcase profiles and connect host tabs to the editor with `workspacePanel`.
 - Protect unapplied source edits and report local typing or source drafts to React hosts through `onPendingEditChange`.
 - Export `BrandMark` from `@visual-html/react` so host applications can share the mark through the public package entry point.
 

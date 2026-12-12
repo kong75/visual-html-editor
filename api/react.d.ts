@@ -70,6 +70,11 @@ export interface VisualHtmlEditorProps {
     brandHref?: string;
     documentTitle?: string;
     toolbarContent?: React.ReactNode;
+    /** Associate the shared workspace with the active tab in a host-provided tablist. */
+    workspacePanel?: {
+        id: string;
+        labelledBy: string;
+    };
     navigationRail?: React.ReactNode;
     /** Additional unsaved workspace changes, such as deck structure or another slide. */
     workspaceDirty?: boolean;

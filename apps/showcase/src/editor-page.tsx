@@ -4,6 +4,8 @@ import { DeckController, exportClaudeDesignDeck, importClaudeDesignDeck, type De
 import { BrandMark, DeckNavigator, VisualHtmlEditor, type HtmlImportAdapter, type VisualHtmlEditorHandle } from '@visual-html/react';
 import { showcaseProfiles, showcaseSlidesDeck, type ProfileId } from './samples';
 
+const profileIds = Object.keys(showcaseProfiles) as ProfileId[];
+
 interface ControllerState {
   profileId: ProfileId;
   controller: EditorController;
@@ -199,19 +201,36 @@ export function EditorPage({ hasUnsavedChanges }: { hasUnsavedChanges: { current
     };
   }, [controllerState, deckController, deckSnapshot?.dirty, profileId]);
 
+  const changeProfile = (id: ProfileId) => {
+    setExportMessage(null);
+    setProfileId(id);
+  };
+
   const profileSwitcher = (
     <div className="editor-profile-switcher" role="tablist" aria-label="Content profile">
-      {(Object.keys(showcaseProfiles) as ProfileId[]).map((id) => {
+      {profileIds.map((id, index) => {
         const option = showcaseProfiles[id];
         return (
           <button
             key={id}
             type="button"
             role="tab"
+            id={`profile-tab-${id}`}
+            aria-controls="profile-workspace"
+            tabIndex={profileId === id ? 0 : -1}
+            onKeyDown={(event) => {
+              if (event.altKey || event.ctrlKey || event.metaKey) return;
+              const target = event.key === 'ArrowRight' ? (index + 1) % profileIds.length
+                : event.key === 'ArrowLeft' ? (index + profileIds.length - 1) % profileIds.length
+                : event.key === 'Home' ? 0 : event.key === 'End' ? profileIds.length - 1 : null;
+              if (target === null) return;
+              event.preventDefault();
+              document.getElementById(`profile-tab-${profileIds[target]}`)?.focus();
+            }}
             disabled={pendingEdit === 'source'}
             aria-selected={profileId === id}
             data-testid={`profile-${id}`}
-            onClick={() => { setExportMessage(null); setProfileId(id); }}
+            onClick={() => changeProfile(id)}
           >
             <strong>{option.shortLabel}</strong>
           </button>
@@ -262,6 +281,7 @@ export function EditorPage({ hasUnsavedChanges }: { hasUnsavedChanges: { current
               onPendingEditChange={setPendingEdit}
               documentTitle={controllerState.profileId === 'slides' ? deckSnapshot?.deck.title ?? 'HTML Deck' : selected.profile.label}
               toolbarContent={profileSwitcher}
+              workspacePanel={{ id: 'profile-workspace', labelledBy: `profile-tab-${controllerState.profileId}` }}
               navigationRail={navigationRail}
               workspaceDirty={controllerState.profileId === 'slides' && deckSnapshot?.dirty}
               importAdapter={controllerState.profileId === 'slides' ? deckImportAdapter : undefined}
