@@ -20,7 +20,7 @@ function downloadHtml(html: string, filename: string): void {
   URL.revokeObjectURL(url);
 }
 
-export function EditorPage() {
+export function EditorPage({ hasUnsavedChanges }: { hasUnsavedChanges: { current: (() => boolean) | null } }) {
   const initialParams = useMemo(() => new URLSearchParams(window.location.hash.split('?')[1] ?? ''), []);
   const requestedProfile = initialParams.get('profile');
   const [profileId, setProfileId] = useState<ProfileId>(requestedProfile === 'email' || requestedProfile === 'slides' || requestedProfile === 'web' ? requestedProfile : 'email');
@@ -30,6 +30,7 @@ export function EditorPage() {
   const [deckSnapshot, setDeckSnapshot] = useState<DeckSnapshot | null>(null);
   const [isSwitching, setIsSwitching] = useState(true);
   const [exportMessage, setExportMessage] = useState<string | null>(null);
+  const [pendingEdit, setPendingEdit] = useState<'source' | 'text' | null>(null);
   const [deckWorkspaceEpoch, setDeckWorkspaceEpoch] = useState(0);
   const controllerCacheRef = useRef(new Map<string, EditorController>());
   const editorRef = useRef<VisualHtmlEditorHandle>(null);
@@ -92,6 +93,28 @@ export function EditorPage() {
     return controller.subscribe(syncSlide);
   }, [controllerState, deckController, profileId]);
 
+  useEffect(() => {
+    const shouldWarn = () => {
+      if (pendingEdit || deckController?.getSnapshot().dirty) return true;
+      for (const [key, controller] of controllerCacheRef.current) {
+        // The deck already tracks its current slides, including inactive ones.
+        if (!key.startsWith('slides:') && controller.getSnapshot().dirty) return true;
+      }
+      return false;
+    };
+    const warnOnClose = (event: BeforeUnloadEvent) => {
+      if (!shouldWarn()) return;
+      event.preventDefault();
+      event.returnValue = true;
+    };
+    hasUnsavedChanges.current = shouldWarn;
+    window.addEventListener('beforeunload', warnOnClose);
+    return () => {
+      hasUnsavedChanges.current = null;
+      window.removeEventListener('beforeunload', warnOnClose);
+    };
+  }, [deckController, hasUnsavedChanges, pendingEdit]);
+
   const exportDeck = useCallback(async () => {
     if (!deckController) return;
     if (controllerState?.profileId === 'slides' && controllerState.slideId) {
@@ -151,6 +174,7 @@ export function EditorPage() {
             key={id}
             type="button"
             role="tab"
+            disabled={pendingEdit === 'source'}
             aria-selected={profileId === id}
             data-testid={`profile-${id}`}
             onClick={() => { setExportMessage(null); setProfileId(id); }}
@@ -179,7 +203,9 @@ export function EditorPage() {
   };
 
   const navigationRail = controllerState?.profileId === 'slides' && deckController
-    ? <DeckNavigator controller={deckController} onHistoryChange={reconcileDeckHistory} />
+    ? <div inert={pendingEdit === 'source'} style={{ display: 'contents' }}>
+        <DeckNavigator controller={deckController} onHistoryChange={reconcileDeckHistory} />
+      </div>
     : undefined;
 
   return (
@@ -199,6 +225,7 @@ export function EditorPage() {
               ref={editorRef}
               controller={controllerState.controller}
               brandHref="#"
+              onPendingEditChange={setPendingEdit}
               documentTitle={controllerState.profileId === 'slides' ? deckSnapshot?.deck.title ?? 'HTML Deck' : selected.profile.label}
               toolbarContent={profileSwitcher}
               navigationRail={navigationRail}
