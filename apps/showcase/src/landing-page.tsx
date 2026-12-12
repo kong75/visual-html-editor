@@ -4,6 +4,7 @@ import ribbonArtwork from './assets/chrome-ribbon.webp';
 import { EditingDemo } from './editing-demo';
 
 const repositoryUrl = 'https://github.com/kong75/visual-html-editor';
+const installCommand = 'npm install @visual-html/react@next @visual-html/core@next';
 const npmUrl = 'https://www.npmjs.com/org/visual-html';
 
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
@@ -29,7 +30,7 @@ export function LandingPage() {
 
   async function copyInstall() {
     try {
-      await navigator.clipboard.writeText('pnpm install && pnpm dev');
+      await navigator.clipboard.writeText(installCommand);
       setCopied(true);
       setCopyMessage('Setup command copied.');
       clearTimeout(copyTimer.current);
@@ -68,7 +69,7 @@ export function LandingPage() {
             <div className="landing-hero__copy">
               <p className="eyebrow hero-eyebrow"><span className="live-dot" /> THE SOURCE IS YOURS. SO IS THE POSSIBILITY.</p>
               <h1>Make HTML<br /><em>feel alive.</em></h1>
-              <p className="landing-hero__lede">Step out of the code. Into your creative element.<br />A visual playground for emails, slides, and the web.</p>
+              <p className="landing-hero__lede">Edit emails, slides, and pages visually.<br />Export HTML with untouched source preserved.</p>
               <div className="landing-hero__actions"><a className="button-light" href="#/editor?import=1&amp;profile=web">Try your HTML <Arrow diagonal /></a><a className="hero-explore" href="#playground"><span className="play-icon" aria-hidden="true">▷</span> Explore examples</a></div>
               <div className="hero-fineprint"><span>No sign-up. Just start.</span><span className="fineprint-line" /><a href={repositoryUrl} target="_blank" rel="noreferrer">Open source on GitHub ↗</a><span className="fineprint-line" /><a href={npmUrl} target="_blank" rel="noreferrer">Available on npm ↗</a></div>
             </div>
@@ -78,9 +79,9 @@ export function LandingPage() {
           <section className="format-strip" aria-label="Supported formats"><span>ONE EDITOR.<br /><b>ENDLESS EXPRESSIONS.</b></span><div><span className="format-strip__icon" aria-hidden="true">↗</span>Emails that connect.</div><div><span className="format-strip__icon" aria-hidden="true">▧</span>Slides that resonate.</div><div><span className="format-strip__icon" aria-hidden="true">⌘</span>Websites with character.</div></section>
 
           <section className="landing-demo section-wrap" id="playground">
-            <div className="section-heading"><div><p className="eyebrow"><span className="section-index">01 /</span> THE CREATIVE WORKSPACE</p><h2>A familiar canvas.<br /><em>An unfamiliar freedom.</em></h2></div><p>Click the thing you want to change.<br />Then make it yours. It really is that direct.</p></div>
+            <div className="section-heading"><div><p className="eyebrow"><span className="section-index">01 /</span> THE CREATIVE WORKSPACE</p><h2>A familiar canvas.<br /><em>An unfamiliar freedom.</em></h2></div><p>Watch an edit, then choose Your turn<br />to open the editor in the same format.</p></div>
             <EditingDemo />
-            <div className="landing-demo__caption"><span><span className="caption-cross" aria-hidden="true">✳</span> What you see is what you shape.</span><a href="#/editor">Take it for a spin <Arrow /></a></div>
+            <div className="landing-demo__caption"><span><span className="caption-cross" aria-hidden="true">✳</span> Use an existing template or page.</span><a href="#/editor?import=1&amp;profile=web">Open your HTML <Arrow /></a></div>
           </section>
 
           <section className="landing-principles section-wrap" id="principles">
@@ -92,7 +93,7 @@ export function LandingPage() {
             </div>
           </section>
 
-          <section className="developer-section section-wrap" id="developers"><div><p className="eyebrow"><span className="section-index">03 /</span> MADE TO MAKE IT YOURS</p><h2>Your next feature.<br /><em>Already taking shape.</em></h2><p>Bring visual editing into your own product.<br />A React workspace. A framework-neutral core.<br />Your imagination from there.</p><div className="developer-tags"><span>React</span><span>TypeScript</span><span>MIT licensed</span></div></div><div className="install-card"><div className="install-card__header"><span>↳ &nbsp; START THE LOCAL WORKSPACE</span><span>01</span></div><div className="install-command"><span>$</span><code>pnpm install && pnpm dev</code><button type="button" onClick={copyInstall} aria-label={copied ? 'Copied setup command' : 'Copy setup command'} title="Copy setup command">{copied ? '✓' : '⧉'}</button></div><p className="install-feedback" role="status">{copyMessage}</p><div className="install-code"><code><span>import</span> {'{ HtmlEditor }'} <span>from</span><br /><i>'@visual-html/react'</i>;<br /><br /><span>&lt;HtmlEditor</span><br />&nbsp; value={'{yourHtml}'}<br />&nbsp; profile={'{yourProfile}'}<br />&nbsp; onChange={'{handleChange}'}<br /><span>/&gt;</span></code></div><div className="install-card__footer"><span className="live-dot" /> YOUR APP. A WHOLE NEW DIMENSION.</div></div></section>
+          <section className="developer-section section-wrap" id="developers"><div><p className="eyebrow"><span className="section-index">03 /</span> MADE TO MAKE IT YOURS</p><h2>Your next feature.<br /><em>Already taking shape.</em></h2><p>Bring visual editing into your own product.<br />A React workspace. A framework-neutral core.<br />Your imagination from there.</p><div className="developer-tags"><span>React</span><span>TypeScript</span><span>MIT licensed</span></div></div><div className="install-card"><div className="install-card__header"><span>↳ &nbsp; INSTALL THE REACT ALPHA</span><span>01</span></div><div className="install-command"><span>$</span><code>{installCommand}</code><button type="button" onClick={copyInstall} aria-label={copied ? 'Copied setup command' : 'Copy setup command'} title="Copy setup command">{copied ? '✓' : '⧉'}</button></div><p className="install-feedback" role="status">{copyMessage}</p><div className="install-code"><code><span>import</span> {'{ HtmlEditor }'} <span>from</span><br /><i>'@visual-html/react'</i>;<br /><span>import</span> <i>'@visual-html/react/styles.css'</i>;<br /><br /><span>&lt;HtmlEditor</span><br />&nbsp; value={'{yourHtml}'}<br />&nbsp; profile={'{yourProfile}'}<br />&nbsp; onChange={'{handleChange}'}<br /><span>/&gt;</span></code></div><a className="install-card__footer" href={`${repositoryUrl}/blob/main/docs/getting-started.md#controlled-react-workspace`}><span className="live-dot" /> View the complete React example ↗</a></div></section>
 
           <section className="landing-closing"><div className="closing-orbit" aria-hidden="true" /><p className="eyebrow">A BLANK CANVAS IS A BEAUTIFUL BEGINNING.</p><h2>What will you<br /><em>make of it?</em></h2><a className="button-light" href="#/editor?import=1&amp;profile=web">Try your HTML <Arrow diagonal /></a><span className="closing-footnote">NO SIGN-UP. NO LIMITS ON YOUR IMAGINATION.</span></section>
         </main>
