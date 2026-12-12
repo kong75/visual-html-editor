@@ -5,14 +5,14 @@ Visual HTML can install its React workspace as application-owned source. The sou
 Initialize a React project from its package root:
 
 ```bash
-npx @visual-html/editor init
-npx @visual-html/editor add editor
+npx @visual-html/editor@next init
+npx @visual-html/editor@next add editor
 ```
 
 The default destination is `src/components/visual-html-editor`. Change it during initialization when the application uses another source layout:
 
 ```bash
-npx @visual-html/editor init --path=src/features/content-editor
+npx @visual-html/editor@next init --path=src/features/content-editor
 ```
 
 Import the generated component from the application-owned path. Its entry point loads the generated stylesheet:
@@ -26,8 +26,8 @@ import { HtmlEditor } from './components/visual-html-editor';
 Inspect an installation before updating it:
 
 ```bash
-npx @visual-html/editor diff editor
-npx @visual-html/editor update editor
+npx @visual-html/editor@next diff editor
+npx @visual-html/editor@next update editor
 ```
 
 `update` replaces only files that still match the version originally installed. Locally modified or deleted files are preserved and reported for manual review. Files removed by a newer registry are also retained. Use `add editor --overwrite` only when intentionally replacing the complete local editor implementation.

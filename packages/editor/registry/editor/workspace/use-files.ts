@@ -53,7 +53,7 @@ export function useEditorFiles({ controller, snapshot, selectedKey, selectedNode
       const result = await controller.export();
       const blocking = result.issues.filter((issue) => issue.severity === 'blocking');
       if (blocking.length > 0) {
-        setNotice(`Export blocked by ${blocking.length} policy issue${blocking.length === 1 ? '' : 's'}.`);
+        setNotice(`Export blocked by ${blocking.length} policy issue${blocking.length === 1 ? '' : 's'}. ${blocking[0].message} Review the issues below.`);
         return;
       }
       if (onExportRequest) {

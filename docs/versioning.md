@@ -1,6 +1,6 @@
 # Versioning and API stability
 
-Visual HTML follows semantic versioning after packages are published.
+Visual HTML uses semantic versioning.
 
 During `0.x` releases:
 

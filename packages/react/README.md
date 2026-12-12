@@ -2,6 +2,12 @@
 
 Default React workspace for Visual HTML.
 
+```bash
+npm install @visual-html/react@next @visual-html/core@next
+```
+
+Use the `next` tag for the public alpha. Node.js 20.19.0 or newer is required. The package ships ESM and TypeScript declarations.
+
 ```tsx
 import { emailProfile } from '@visual-html/core';
 import { HtmlEditor } from '@visual-html/react';
@@ -15,6 +21,8 @@ import '@visual-html/react/styles.css';
 ```
 
 Use `VisualHtmlEditor` when the host owns an `EditorController` directly. Use `HtmlEditor` or `useHtmlEditor` for a managed React lifecycle.
+
+Use `onPendingEditChange` alongside the document dirty state when guarding navigation. It reports `'text'`, `'source'` or `null`. Apply or cancel a pending source draft before replacing its controller.
 
 Keep an `HtmlEditorHandle` ref and call `flush()` before saving, navigation, or close. It commits active inline typing and waits for asynchronous `onChange` callbacks. Pass `baseUrl` to resolve relative preview assets without changing exported source. Toggle `readOnly` to keep preview, selection, and outline available while disabling editing.
 
@@ -44,7 +52,7 @@ await editorRef.current?.setSelectedTextStyles(
 const selection = editorRef.current?.getTextSelection();
 ```
 
-Host applications can inject product-specific controls into the top row with `toolbarContent` and contextual inspector content with `sidebarHeader`.
+Host applications can inject product-specific controls into the top row with `toolbarContent` and contextual inspector content with `sidebarHeader`. For a custom tablist, set `workspacePanel={{ id: 'editing-panel', labelledBy: activeTabId }}` and point each tab’s `aria-controls` at `editing-panel`. The workspace becomes a tab panel named by the active tab.
 
 Import `BrandMark` from `@visual-html/react` to reuse the decorative Visual HTML mark in a host shell. It accepts an optional `className`, inherits `currentColor`, and is hidden from assistive technology; give its containing link or button an accessible name when needed.
 
@@ -52,10 +60,8 @@ Use `elementBehaviorResolvers` to override semantic labels and whether a source 
 
 React and React DOM are peer dependencies. Create the document controller with `@visual-html/core` and keep it stable for the lifetime of the editing session.
 
-## Installation and compatibility
-
-This package is in private alpha preparation and has not been published to npm. Use the workspace or the packed-consumer workflow until the first release. Node.js 20.19.0+ is required; the package ships ESM and TypeScript declarations.
+## Compatibility and guides
 
 React and React DOM support `^18.2.0 || ^19.0.0`; keep their versions aligned. Import `@visual-html/react/styles.css` in the host application.
 
-See the [integration lifecycle](https://github.com/kong75/visual-html-editor/blob/main/docs/integration-lifecycle.md), [HTML compatibility matrix](https://github.com/kong75/visual-html-editor/blob/main/docs/html-compatibility.md), and [release notes](https://github.com/kong75/visual-html-editor/blob/main/CHANGELOG.md). Repository links require collaborator access while the source is private.
+See the [integration lifecycle](https://github.com/kong75/visual-html-editor/blob/main/docs/integration-lifecycle.md), [HTML compatibility matrix](https://github.com/kong75/visual-html-editor/blob/main/docs/html-compatibility.md), and [release notes](https://github.com/kong75/visual-html-editor/blob/main/CHANGELOG.md).

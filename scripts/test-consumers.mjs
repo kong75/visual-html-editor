@@ -9,8 +9,15 @@ if (!['18', '19'].includes(reactMajor)) throw new Error('VHE_TEST_REACT_MAJOR mu
 const artifacts = path.join(root, '.artifacts', 'consumer-tests');
 const tarballs = path.join(artifacts, 'tarballs');
 
+// Reuse pnpm's executable. Resolving pnpm again on Windows can pick up the
+// action-setup batch shim, which fails when forwarding quoted pack paths.
+const entry = process.env.npm_execpath;
+const pnpm = entry && process.env.npm_config_user_agent?.startsWith('pnpm/') ? entry : 'pnpm';
+const useNode = /\.[cm]?js$/i.test(pnpm);
+
 function run(args, cwd = root) {
-  const result = spawn.sync('pnpm', args, { cwd, stdio: 'inherit', shell: false });
+  const result = spawn.sync(useNode ? process.execPath : pnpm, useNode ? [pnpm, ...args] : args,
+    { cwd, stdio: 'inherit', shell: false });
   if (result.error) throw result.error;
   if (result.status !== 0) {
     throw new Error(`pnpm ${args.join(' ')} failed with exit code ${result.status ?? 'unknown'}.`);

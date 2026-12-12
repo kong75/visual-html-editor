@@ -1,5 +1,7 @@
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { Check } from 'lucide-react';
+import type { SourceRange } from '@visual-html/core';
+import { ValidationSummary } from './workspace/validation-summary.js';
 import type { VisualHtmlEditorHandle, VisualHtmlEditorProps } from './editor-types.js';
 import type { ElementBehaviorResolver } from './element-behavior.js';
 import { useEditorSnapshot } from './use-editor-snapshot.js';
@@ -37,6 +39,7 @@ export const VisualHtmlEditor = forwardRef<VisualHtmlEditorHandle, VisualHtmlEdi
   brandHref,
   documentTitle = 'Untitled HTML',
   toolbarContent,
+  workspacePanel,
   navigationRail,
   workspaceDirty = false,
   sidebarHeader,
@@ -46,6 +49,7 @@ export const VisualHtmlEditor = forwardRef<VisualHtmlEditorHandle, VisualHtmlEdi
   elementBehaviorResolvers = defaultElementBehaviorResolvers,
   onSelectionChange,
   onTextSelectionChange,
+  onPendingEditChange,
   onExport,
   onExportRequest
 }: VisualHtmlEditorProps, ref): React.JSX.Element {
@@ -72,6 +76,8 @@ export const VisualHtmlEditor = forwardRef<VisualHtmlEditorHandle, VisualHtmlEdi
   const htmlImportButtonRef = useRef<HTMLButtonElement>(null);
   const transientStatusIdRef = useRef(0);
   const [mode, setMode] = useState<'visual' | 'source'>('visual');
+  const sourceRef = useRef<HTMLTextAreaElement>(null);
+  const [sourceRange, setSourceRange] = useState<SourceRange | null>(null);
   const [sourceDraft, setSourceDraft] = useState(snapshot.html);
   const [notice, setNotice] = useState<string | null>(null);
   const [transientStatus, setTransientStatus] = useState<TransientStatus | null>(null);
@@ -81,17 +87,33 @@ export const VisualHtmlEditor = forwardRef<VisualHtmlEditorHandle, VisualHtmlEdi
     return result.ok;
   }, []);
 
+  const sourcePending = mode === 'source' && sourceDraft !== snapshot.html;
+  const returnToCanvas = useCallback(() => {
+    if (sourcePending) {
+      setNotice('Apply or cancel your source changes before returning to the canvas.');
+      return false;
+    }
+    setMode('visual');
+    return true;
+  }, [sourcePending]);
+
   const canvasSelection = useCanvasSelection(controller, snapshot.revision, onSelectionChange);
   const { selectedKey } = canvasSelection;
   const { iframeRef, selectNode } = canvasSelection.runtime;
   const outline = useEditorOutline({
-    controller, snapshot: editorSnapshot, selectedKey, selection: canvasSelection.runtime, elementBehaviorResolvers, setMode
+    controller, snapshot: editorSnapshot, selectedKey, selection: canvasSelection.runtime, elementBehaviorResolvers, returnToCanvas
   });
   const { outlineNodes, elementBehaviorResolversRef } = outline;
   const textEditing = useTextEditing({
     controller, revision: snapshot.revision, mode, iframeRef, outlineNodes,
     elementBehaviorResolversRef, selectNode, setNotice, run, onTextSelectionChange
   });
+  const pendingEdit = sourcePending ? 'source' : textEditing.textHistoryState.canUndo ? 'text' : null;
+  const dirty = snapshot.dirty || workspaceDirty || pendingEdit !== null;
+  useEffect(() => {
+    onPendingEditChange?.(pendingEdit);
+  }, [onPendingEditChange, pendingEdit]);
+
   const inspector = useInspectorProperties({
     controller, revision: snapshot.revision, selectedKey, selection: canvasSelection.runtime, setNotice, run
   });
@@ -125,8 +147,8 @@ export const VisualHtmlEditor = forwardRef<VisualHtmlEditorHandle, VisualHtmlEdi
     if (!readOnly) return;
     void textEditing.runtime.commitActiveRichTextEdit();
     textEditing.runtime.setRichTextSelection(null);
-    setMode('visual');
-  }, [readOnly, textEditing.runtime]);
+    if (!sourcePending) setMode('visual');
+  }, [readOnly, sourcePending, textEditing.runtime]);
 
   useEffect(() => {
     if (!transientStatus) return;
@@ -158,16 +180,29 @@ export const VisualHtmlEditor = forwardRef<VisualHtmlEditorHandle, VisualHtmlEdi
     beforeExport: commitPendingEdits
   });
 
-  const openSource = useCallback(async () => {
+  useEffect(() => {
+    const textarea = sourceRef.current;
+    if (!textarea || !sourceRange) return;
+    // Textarea selection uses LF offsets, even for CRLF source documents.
+    const offset = (index: number) => sourceDraft.slice(0, index).replaceAll('\r\n', '\n').length;
+    textarea.focus();
+    textarea.setSelectionRange(offset(sourceRange.start), offset(sourceRange.end));
+    setSourceRange(null);
+  }, [sourceDraft, sourceRange]);
+
+  const openSource = useCallback(async (range?: SourceRange) => {
     try {
       await commitPendingEdits();
-      setSourceDraft(controller.getSnapshot().html);
+      const current = controller.getSnapshot();
+      setSourceRange(range && current.revision === snapshot.revision ? { ...range } : null);
+      setSourceDraft(current.html);
+      setNotice(null);
       setMode('source');
       selectNode(null);
     } catch (error) {
       setNotice(error instanceof Error ? error.message : 'Unable to open the HTML source.');
     }
-  }, [commitPendingEdits, controller, selectNode]);
+  }, [commitPendingEdits, controller, selectNode, snapshot.revision]);
 
   const applySource = useCallback(async () => {
     if (readOnly) return;
@@ -181,6 +216,10 @@ export const VisualHtmlEditor = forwardRef<VisualHtmlEditorHandle, VisualHtmlEdi
       return controller.export();
     },
     openImportPicker() {
+      if (sourcePending) {
+        setNotice('Apply or cancel your source changes before importing HTML.');
+        return;
+      }
       if (readOnly || !editorSnapshot.profile.capabilities.importHtml) {
         setNotice(readOnly ? 'Turn off read-only mode to import HTML.' : 'HTML import is unavailable for this profile.');
         return;
@@ -204,7 +243,11 @@ export const VisualHtmlEditor = forwardRef<VisualHtmlEditorHandle, VisualHtmlEdi
       }
       return textEditing.runtime.setInlineStyles(styles, selection);
     }
-  }), [commitPendingEdits, controller, editorSnapshot.profile.capabilities.importHtml, readOnly, textEditing.runtime]);
+  }), [commitPendingEdits, controller, editorSnapshot.profile.capabilities.importHtml, readOnly, sourcePending, textEditing.runtime]);
+
+  const panelProps = workspacePanel
+    ? { id: workspacePanel.id, role: 'tabpanel', 'aria-labelledby': workspacePanel.labelledBy }
+    : {};
 
   return (
     <div className={`vhe-root ${className}`} data-testid="visual-html-editor" data-read-only={readOnly || undefined}>
@@ -212,8 +255,8 @@ export const VisualHtmlEditor = forwardRef<VisualHtmlEditorHandle, VisualHtmlEdi
         profile={editorSnapshot.profile} aspect={layout.aspect} setAspectId={layout.setAspectId}
         htmlImportButtonRef={htmlImportButtonRef} htmlInputRef={htmlInputRef} imageInputRef={imageInputRef}
         exportHtml={exportHtml} importAdapter={importAdapter} prepareHtmlImport={prepareHtmlImport} handleImage={handleImage}
-        mode={mode} canUndo={!readOnly && (snapshot.canUndo || textEditing.textHistoryState.canUndo)}
-        canRedo={!readOnly && (snapshot.canRedo || textEditing.textHistoryState.canRedo)} openSource={openSource} setMode={setMode}
+        mode={mode} sourcePending={sourcePending} canUndo={!readOnly && mode === 'visual' && (snapshot.canUndo || textEditing.textHistoryState.canUndo)}
+        canRedo={!readOnly && mode === 'visual' && (snapshot.canRedo || textEditing.textHistoryState.canRedo)} openSource={() => void openSource()} returnToCanvas={returnToCanvas}
         runHistory={textEditing.runtime.runHistory} preserveActiveTextEdit={(event) => { if (textEditing.runtime.activeRichTextEditRef.current) event.preventDefault(); }}
         onImage={() => imageInputRef.current?.click()} />
 
@@ -231,18 +274,25 @@ export const VisualHtmlEditor = forwardRef<VisualHtmlEditorHandle, VisualHtmlEdi
           restoreFocusRef={htmlImportButtonRef} onDismiss={cancelHtmlImport} onConfirm={confirmHtmlImport} />
       )}
 
-      <div className={`vhe-layout${navigationRail ? ' vhe-layout--with-navigation' : ''}`}>
+      <div className={`vhe-layout${navigationRail ? ' vhe-layout--with-navigation' : ''}`}
+        {...panelProps}>
         <EditorNavigator navigationRail={navigationRail} selectedKey={selectedKey} outline={outline} elementBehaviorResolvers={elementBehaviorResolvers} />
-        <EditorStage documentTitle={documentTitle} mode={mode} setMode={setMode} profile={editorSnapshot.profile}
+        <EditorStage documentTitle={documentTitle} mode={mode} readOnly={readOnly} sourcePending={sourcePending}
+          cancelSource={() => { setNotice(null); setMode('visual'); }} profile={editorSnapshot.profile}
           selectedNode={selectedNode} selection={canvasSelection} textEditing={textEditing} layout={layout}
-          sourceDraft={sourceDraft} setSourceDraft={setSourceDraft} applySource={applySource} />
+          sourceRef={sourceRef} sourceDraft={sourceDraft} setSourceDraft={setSourceDraft} applySource={applySource} />
 
         <EditorSidebar snapshot={editorSnapshot} selectedNode={selectedNode}
           outline={outline} inspector={inspector}
           elementBehaviorResolvers={elementBehaviorResolvers} sidebarHeader={sidebarHeader}
           onImage={() => imageInputRef.current?.click()} readOnly={readOnly} />
       </div>
-      <footer className="vhe-status"><span className="vhe-status__save" data-dirty={snapshot.dirty || workspaceDirty}><i />{snapshot.dirty || workspaceDirty ? 'Unsaved changes' : 'Saved checkpoint'}</span><span className="vhe-status__hint">{readOnly ? 'Read-only preview' : 'Your canvas. Your source. Your control.'}</span><span className="vhe-status__validation">{snapshot.issues.length === 0 && <Check size={12} aria-hidden="true" />}{snapshot.issues.length} validation issue{snapshot.issues.length === 1 ? '' : 's'}</span></footer>
+      <footer className="vhe-status">
+        <span className="vhe-status__save" data-dirty={dirty}><i />{sourcePending ? 'Unapplied source changes' : dirty ? 'Unsaved changes' : 'Saved checkpoint'}</span>
+        <span className="vhe-status__hint">{readOnly ? 'Read-only preview' : 'Your canvas. Your source. Your control.'}</span>
+        <ValidationSummary issues={snapshot.issues} sourcePending={sourcePending}
+          showSource={editorSnapshot.profile.capabilities.editSource ? openSource : undefined} />
+      </footer>
     </div>
   );
 });

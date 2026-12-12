@@ -143,30 +143,44 @@ const webHtml = `<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Course landing page</title>
+  <style>
+    main section { display: flex; }
+    main section > * { box-sizing: border-box; }
+    .intro > div { width: 56%; }
+    .intro aside { width: 37%; }
+    .intro h1 { font-size: 62px; }
+    #curriculum article { width: 33%; }
+    @media (max-width: 720px) {
+      main section { flex-direction: column; }
+      .intro > div, .intro aside, #curriculum article { width: 100%; }
+      .intro h1 { font-size: 44px; }
+      .intro aside { margin-top: 32px; }
+    }
+  </style>
 </head>
 <body style="margin: 0; color: #1f2724; background-color: #f7f8f3; font-family: Arial, sans-serif;">
-  <header style="display: flex; align-items: center; justify-content: space-between; padding: 22px 6%; border-bottom: 1px solid #dfe4dc; background-color: #f7f8f3;">
+  <header style="display: flex; align-items: center; justify-content: space-between; padding: 22px 6%; border-width: 0 0 1px; border-style: solid; border-color: #dfe4dc; background-color: #f7f8f3;">
     <strong style="font-size: 19px; letter-spacing: -1px;">Northstar Academy</strong>
     <a href="#curriculum" style="color: #1f2724; font-size: 14px; font-weight: 700; text-decoration: none;">View curriculum</a>
   </header>
   <main>
-    <section style="display: flex; align-items: center; gap: 7%; padding: 76px 6%; background-color: #e4f0e8;">
-      <div style="width: 56%;">
+    <section class="intro" style="align-items: center; gap: 7%; padding: 76px 6%; background-color: #e4f0e8;">
+      <div>
         <p style="margin: 0 0 15px; color: #3f6d54; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">Live cohort - 6 weeks</p>
-        <h1 style="margin: 0; max-width: 680px; font-size: 62px; line-height: 1.02; letter-spacing: -3px;">Lead product teams with clarity.</h1>
+        <h1 style="margin: 0; max-width: 680px; line-height: 1.02; letter-spacing: -3px;">Lead product teams with clarity.</h1>
         <p style="margin: 24px 0 30px; max-width: 590px; color: #51615a; font-size: 19px; line-height: 1.65;">A practical program for turning uncertainty into aligned decisions, stronger teams, and products customers value.</p>
         <a href="#enroll" style="display: inline-block; padding: 15px 21px; border-radius: 10px; color: #ffffff; background-color: #24523b; font-size: 14px; font-weight: 700; text-decoration: none;">Reserve your seat</a>
       </div>
-      <aside style="width: 37%; padding: 30px; border-radius: 24px; color: #ffffff; background-color: #24523b; box-shadow: 0 24px 55px #a8b8ad;">
+      <aside id="enroll" style="padding: 30px; border-radius: 24px; color: #ffffff; background-color: #24523b; box-shadow: 0 24px 55px #a8b8ad;">
         <p style="margin: 0 0 42px; color: #bcd8c6; font-size: 13px;">NEXT COHORT</p>
         <h2 style="margin: 0 0 8px; font-size: 30px;">September 14</h2>
         <p style="margin: 0; color: #d9e7dd; line-height: 1.6;">12 live sessions - Expert coaching - Capstone project</p>
       </aside>
     </section>
-    <section id="curriculum" style="display: flex; gap: 24px; padding: 55px 6%; background-color: #ffffff;">
-      <article style="width: 33%; padding: 24px; border: 1px solid #e3e5df; border-radius: 16px;"><strong>01</strong><h3 style="font-size: 21px;">Find the signal</h3><p style="color: #69736e; line-height: 1.6;">Frame the real problem before committing the team.</p></article>
-      <article style="width: 33%; padding: 24px; border: 1px solid #e3e5df; border-radius: 16px;"><strong>02</strong><h3 style="font-size: 21px;">Shape direction</h3><p style="color: #69736e; line-height: 1.6;">Connect evidence, strategy, and a compelling narrative.</p></article>
-      <article style="width: 33%; padding: 24px; border: 1px solid #e3e5df; border-radius: 16px;"><strong>03</strong><h3 style="font-size: 21px;">Build momentum</h3><p style="color: #69736e; line-height: 1.6;">Create operating rhythms that keep decisions moving.</p></article>
+    <section id="curriculum" style="gap: 24px; padding: 55px 6%; background-color: #ffffff;">
+      <article style="padding: 24px; border: 1px solid #e3e5df; border-radius: 16px;"><strong>01</strong><h3 style="font-size: 21px;">Find the signal</h3><p style="color: #69736e; line-height: 1.6;">Frame the real problem before committing the team.</p></article>
+      <article style="padding: 24px; border: 1px solid #e3e5df; border-radius: 16px;"><strong>02</strong><h3 style="font-size: 21px;">Shape direction</h3><p style="color: #69736e; line-height: 1.6;">Connect evidence, strategy, and a compelling narrative.</p></article>
+      <article style="padding: 24px; border: 1px solid #e3e5df; border-radius: 16px;"><strong>03</strong><h3 style="font-size: 21px;">Build momentum</h3><p style="color: #69736e; line-height: 1.6;">Create operating rhythms that keep decisions moving.</p></article>
     </section>
   </main>
 </body>

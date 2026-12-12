@@ -142,6 +142,9 @@
 .vhe-hidden { display: none !important; }
 
 .vhe-notice {
+  max-height: 20vh;
+  overflow: auto;
+  overflow-wrap: anywhere;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -219,7 +222,7 @@
 .vhe-import-dialog__file strong { overflow: hidden; color: #393044; font-size: 11px; font-weight: 680; text-overflow: ellipsis; white-space: nowrap; }
 .vhe-import-dialog__file span { flex: none; color: #6c6278; font-size: 10px; }
 .vhe-import-dialog__content .vhe-import-dialog__warning { margin-top: 10px; padding: 9px 10px; border: 1px solid #efd2aa; border-radius: 9px; color: #74420e; background: #fff7eb; font-size: 11px; line-height: 1.5; }
-.vhe-import-dialog__warnings { display: grid; gap: 5px; margin: 10px 0 0; padding: 0 0 0 18px; color: #6d4a22; font-size: 11px; line-height: 1.5; }
+.vhe-import-dialog__warnings { max-height: 30vh; overflow: auto; overflow-wrap: anywhere; display: grid; gap: 5px; margin: 10px 0 0; padding: 0 0 0 18px; color: #6d4a22; font-size: 11px; line-height: 1.5; }
 .vhe-import-dialog__actions { display: flex; grid-column: 1 / -1; justify-content: flex-end; gap: 7px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--vhe-line); }
 
 .vhe-layout { display: grid; min-height: 0; flex: 1; overflow: hidden; grid-template-areas: "navigator stage inspector"; grid-template-columns: 240px minmax(0, 1fr) 300px; }
@@ -559,6 +562,17 @@
 .vhe-status__save i { width: 5px; height: 5px; border-radius: 50%; background: #778c69; }
 .vhe-status__save[data-dirty='true'] i { background: #b27a30; }
 .vhe-status__hint { color: #665a71; }
+.vhe-status button.vhe-status__validation { min-height: 28px; padding: 0 3px; border: 0; color: #814109; background: transparent; text-decoration: underline; text-underline-offset: 3px; }
+.vhe-status button.vhe-status__validation:focus-visible { outline: 2px solid var(--vhe-accent); }
+.vhe-issues { width: min(480px, 94vw); max-height: 75vh; margin: auto; padding: 0 20px 20px; border: 0; border-radius: 14px; color: var(--vhe-ink); font-size: 13px; overflow-wrap: anywhere; }
+.vhe-issues::backdrop { background: #19171f66; }
+.vhe-issues header { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 16px 0; background: white; }
+.vhe-issues h2 { margin: 0; font-size: 17px; }
+.vhe-issues ol { list-style: none; padding: 0; margin: 0; }
+.vhe-issues li { padding: 14px 0; border-top: 1px solid var(--vhe-border); }
+.vhe-issues li strong { color: #814109; font-size: 11px; text-transform: uppercase; }
+.vhe-issues p { margin: 5px 0 10px; }
+.vhe-issues .vhe-button:focus-visible { outline: 2px solid var(--vhe-accent); }
 @media (max-width: 1200px) and (min-width: 901px) {
   .vhe-toolbar { gap: 10px; padding-inline: 14px; }
   .vhe-brand { min-width: 190px; }

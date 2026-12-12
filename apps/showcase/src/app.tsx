@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { LandingPage } from './landing-page';
 import { BrandMark } from '@visual-html/react';
 
@@ -15,8 +15,17 @@ function routeFromLocation(): Route {
 export function App() {
   const [route, setRoute] = useState<Route>(routeFromLocation);
 
+  const hasUnsavedChanges = useRef<(() => boolean) | null>(null);
   useEffect(() => {
-    const handleRoute = () => setRoute(routeFromLocation());
+    const handleRoute = (event: HashChangeEvent) => {
+      const next = routeFromLocation();
+      if (next !== 'editor' && hasUnsavedChanges.current?.() &&
+        !window.confirm('Leave the editor and discard your unexported changes?')) {
+        window.history.replaceState(window.history.state, '', event.oldURL);
+        return;
+      }
+      setRoute(next);
+    };
     window.addEventListener('hashchange', handleRoute);
     return () => window.removeEventListener('hashchange', handleRoute);
   }, []);
@@ -27,7 +36,7 @@ export function App() {
 
   return (
     <Suspense fallback={<div className="route-loading" role="status"><span><BrandMark /></span><p>Opening your workspace…</p></div>}>
-      {route === 'controlled' ? <ControlledPage /> : route === 'editor' ? <EditorPage /> : <LandingPage />}
+      {route === 'controlled' ? <ControlledPage /> : route === 'editor' ? <EditorPage hasUnsavedChanges={hasUnsavedChanges} /> : <LandingPage />}
     </Suspense>
   );
 }

@@ -1,6 +1,6 @@
 # Contributing
 
-Contributions are welcome during the public alpha. Read the [contributor map](./docs/contributor-map.md) before making a broad change.
+Contributions are welcome during the public alpha. Please follow the [code of conduct](./CODE_OF_CONDUCT.md). Read the [contributor map](./docs/contributor-map.md) before making a broad change.
 
 ## Development setup
 

@@ -8,7 +8,9 @@ import { SelectionFormatting } from './selection-toolbar.js';
 interface EditorStageProps {
   documentTitle: string;
   mode: 'visual' | 'source';
-  setMode: (mode: 'visual' | 'source') => void;
+  cancelSource: () => void;
+  readOnly: boolean;
+  sourcePending: boolean;
   profile: EditorProfile;
   selectedNode: ParsedNode | undefined;
   selection: {
@@ -25,12 +27,13 @@ interface EditorStageProps {
     stageViewportRef: CanvasRef<HTMLDivElement>;
     startResize: React.PointerEventHandler<HTMLButtonElement>;
   };
+  sourceRef: CanvasRef<HTMLTextAreaElement>;
   sourceDraft: string;
   setSourceDraft: (source: string) => void;
   applySource: () => Promise<void>;
 }
 
-export function EditorStage({ documentTitle, mode, setMode, profile, selectedNode, selection, textEditing, layout, sourceDraft, setSourceDraft, applySource }: EditorStageProps) {
+export function EditorStage({ documentTitle, mode, cancelSource, readOnly, sourcePending, profile, selectedNode, selection, textEditing, layout, sourceRef, sourceDraft, setSourceDraft, applySource }: EditorStageProps) {
   const { overlay, runtime: { iframeRef, overlayRef, resizeHandleRef } } = selection;
   const { richTextSelection, runtime: { toggleInlineMark, setInlineStyles } } = textEditing;
   const { aspect, canvasScale, stageViewportRef, startResize } = layout;
@@ -78,10 +81,10 @@ export function EditorStage({ documentTitle, mode, setMode, profile, selectedNod
       ) : (
         <section className="vhe-source">
           <div className="vhe-source__header">
-            <div><strong>HTML source</strong><p>Source changes are applied as one revision.</p></div>
-            <div><button type="button" className="vhe-button" onClick={() => setMode('visual')}>Cancel</button><button type="button" className="vhe-button vhe-button--primary" onClick={applySource}>Apply</button></div>
+            <div><strong>HTML source</strong><p>{readOnly ? 'Your draft is paused in read-only mode.' : sourcePending ? 'Apply to keep these changes or cancel to discard them.' : 'Source changes are applied as one revision.'}</p></div>
+            <div><button type="button" className="vhe-button" onClick={cancelSource}>Cancel</button><button type="button" className="vhe-button vhe-button--primary" disabled={readOnly} onClick={applySource}>Apply</button></div>
           </div>
-          <textarea aria-label="HTML source" value={sourceDraft} onChange={(event) => setSourceDraft(event.target.value)} spellCheck={false} />
+          <textarea ref={sourceRef} readOnly={readOnly} aria-label="HTML source" value={sourceDraft} onChange={(event) => setSourceDraft(event.target.value)} spellCheck={false} />
         </section>
       )}
       {mode === 'visual' && richTextSelection && profile.capabilities.editText && (

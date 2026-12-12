@@ -295,7 +295,7 @@ export function EditingDemo() {
     <div className="demo-player">
       <div className="demo-player__transport"><button type="button" className="demo-play" onClick={() => { if (complete) seek(0, true); else setPlaying(!playing); }} aria-label={complete ? 'Replay editing demo' : playing ? 'Pause editing demo' : 'Play editing demo'}><Icon name={complete ? 'replay' : playing ? 'pause' : 'play'} /></button><button type="button" className="demo-replay" onClick={() => seek(0, !reduced)} aria-label="Restart editing demo"><Icon name="replay" /></button><span className="demo-time">{String(Math.floor(time)).padStart(2, '0')}<i>/ {DURATION}s</i></span></div>
       <div className="demo-chapters" role="group" aria-label="Demo chapters">{chapters.map((item, index) => <button key={item.label} type="button" aria-pressed={chapter === index} onClick={() => chooseChapter(index)}><span>0{index + 1}</span>{item.label}<i style={{ transform: `scaleX(${clamp((time - item.start) / ((chapters[index + 1]?.start ?? DURATION) - item.start))})` }} /></button>)}</div>
-      <a className="demo-player__try" href="#/editor">Your turn <Icon name="arrow" /></a>
+      <a className="demo-player__try" href={`#/editor?profile=${format}`}>Your turn <Icon name="arrow" /></a>
     </div>
     <p className="sr-only" role="status">{announcement}</p>
   </div>;

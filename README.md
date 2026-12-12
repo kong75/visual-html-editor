@@ -4,7 +4,7 @@
 
 Visual HTML brings visual editing to the HTML your product already has. Let users customize emails, presentations, learning materials, and web content directly—without needing to write code or rebuild content in a new format. Developers control what users can change, while the editor preserves untouched source and exports portable HTML that fits existing workflows.
 
-[Try your HTML](#try-your-own-html) · [Integrate with React](#embed-in-your-product) · [Documentation](#documentation) · [Contribute](#contributing)
+[Try your HTML](https://kong75.github.io/visual-html-editor/#/editor?import=1&profile=web) · [Open a local file](#try-your-own-html) · [Integrate with React](#embed-in-your-product) · [Documentation](#documentation) · [Contribute](./CONTRIBUTING.md)
 
 ## See it in action
 
@@ -88,6 +88,12 @@ The command starts a temporary localhost editor, resolves relative assets from t
 
 ## Embed in your product
 
+In an existing React 18.2 or 19 app, install the public alpha with Node.js 20.19.0 or newer.
+
+```bash
+npm install @visual-html/react@next @visual-html/core@next
+```
+
 Pass your HTML into the React workspace and receive the updated source after each committed edit:
 
 ```tsx
@@ -114,15 +120,15 @@ This example keeps edits in React state. Your application handles persistence. U
 
 For save, navigation, or close boundaries, keep an `HtmlEditorHandle` ref and call `await editorRef.current.flush()`. It commits active typing and waits for asynchronous `onChange` handlers. `baseUrl` resolves relative preview assets without changing exported source, and `readOnly` switches the mounted editor into an inspectable preview. See the [React integration lifecycle](./docs/integration-lifecycle.md).
 
-The local showcase resolves these packages from workspace source. For a separate application, install the prerelease packages with the `next` tag and follow the [package integration guide](./docs/getting-started.md#try-the-packaged-react-integration).
+See the [package integration guide](./docs/getting-started.md#try-the-packaged-react-integration) for setup and a working example.
 
 ### Own and edit the interface source
 
 Applications that need complete control over the editor interface can copy the React workspace into their own source tree instead of importing the compiled React package:
 
 ```bash
-npx @visual-html/editor init
-npx @visual-html/editor add editor
+npx @visual-html/editor@next init
+npx @visual-html/editor@next add editor
 ```
 
 The generated source continues to use `@visual-html/core` for parsing, validation, history, and source transformations. `visual-html diff editor` reports local and upstream differences; `visual-html update editor` updates untouched files and preserves application changes. See [editable source installation](./docs/source-installation.md).

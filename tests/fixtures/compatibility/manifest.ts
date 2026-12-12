@@ -47,5 +47,29 @@ export const compatibilityFixtures: readonly CompatibilityFixture[] = [
     expectedTokens: ['{{release_url}}', '[[owner_name]]', '&lt;%= generated_at %&gt;'],
     textEdit: { elementId: 'fixture-title', replacement: 'Highlights from this week' },
     richText: { elementId: 'mixed-copy', selectedText: 'three improvements' }
+  },
+  {
+    id: 'order-summary',
+    path: 'email/order-summary.html',
+    profile: 'email',
+    expectedTokens: ["colspan='2'", 'rowspan="2"', '{{city}} &nbsp; {{postal_code}}', '<!--[if mso]>'],
+    textEdit: { elementId: 'fixture-title', replacement: 'Your order is confirmed' },
+    richText: { elementId: 'mixed-copy', selectedText: 'this receipt for your records' }
+  },
+  {
+    id: 'localized-notice',
+    path: 'fragments/localized-notice.html',
+    profile: 'web',
+    expectedTokens: ["lang='fr'", '本日のおすすめ &amp; {{special}}', './menus/été.html?lang=fr&amp;view=week', '<!-- /CMS block -->'],
+    textEdit: { elementId: 'fixture-title', replacement: 'Notre café cet été ☀️' },
+    richText: { elementId: 'mixed-copy', selectedText: 'le menu de la semaine' }
+  },
+  {
+    id: 'workshop',
+    path: 'slides/workshop.html',
+    profile: 'slides',
+    expectedTokens: ['<!-- facilitator: reveal after discussion -->', '<h1>Start with a question</h1>', '{{summary}}'],
+    textEdit: { elementId: 'fixture-title', replacement: 'Find a partner' },
+    richText: { elementId: 'mixed-copy', selectedText: 'five minutes to compare' }
   }
 ];

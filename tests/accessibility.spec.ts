@@ -39,14 +39,25 @@ test('exposes named controls, landmarks, and unique ids', async ({ page }) => {
 
 test('supports keyboard entry, visible focus, and Escape from inline editing', async ({ page }) => {
   await page.getByTestId('profile-email').focus();
-  await page.keyboard.press('Tab');
+  await page.keyboard.press('ArrowLeft');
+  await expect(page.getByTestId('profile-web')).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByTestId('profile-email')).toBeFocused();
+  await page.keyboard.press('End');
+  await expect(page.getByTestId('profile-web')).toBeFocused();
+  await page.keyboard.press('Home');
+  await page.keyboard.press('ArrowRight');
   const slidesTab = page.getByTestId('profile-slides');
   await expect(slidesTab).toBeFocused();
+  await expect(slidesTab).toHaveAttribute('aria-selected', 'false');
   await page.keyboard.press('Enter');
   await expect(slidesTab).toHaveAttribute('aria-selected', 'true');
 
   const focusStyle = await slidesTab.evaluate((element) => getComputedStyle(element).boxShadow);
   expect(focusStyle).not.toBe('none');
+  await expect(page.getByRole('tabpanel', { name: 'Slides' })).toBeVisible();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('combobox', { name: /Viewport:/ })).toBeFocused();
 
   const heading = page.frameLocator('iframe[title="Visual HTML canvas"]').locator('h1');
   await heading.click();

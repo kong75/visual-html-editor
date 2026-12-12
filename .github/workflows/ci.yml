@@ -102,7 +102,8 @@ jobs:
 
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # Installing Firefox and its OS dependencies alone has taken over 18 minutes.
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
@@ -119,8 +120,12 @@ jobs:
           node-version: 24.11.1
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps ${{ matrix.browser }}
-      - run: pnpm exec playwright test --project=${{ matrix.browser }}
+      - name: Install browser and system dependencies
+        timeout-minutes: 22
+        run: pnpm exec playwright install --with-deps ${{ matrix.browser }}
+      - name: Run browser scenarios
+        timeout-minutes: 20
+        run: pnpm exec playwright test --project=${{ matrix.browser }}
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         if: failure()
         with:

@@ -4,7 +4,7 @@ import path from 'node:path';
 import { compatibilityFixtures } from './fixtures/compatibility/manifest';
 
 for (const fixture of compatibilityFixtures) {
-  test(`renders and edits generated ${fixture.profile} fixture: ${fixture.id}`, async ({ page }) => {
+  test(`renders and edits ${fixture.profile} fixture: ${fixture.id}`, async ({ page }) => {
     const html = await readFile(path.join(process.cwd(), 'tests', 'fixtures', 'compatibility', fixture.path), 'utf8');
     await page.goto('/#/editor');
     await page.getByTestId(`profile-${fixture.profile}`).click();

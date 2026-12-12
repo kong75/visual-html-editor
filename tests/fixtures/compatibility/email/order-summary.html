@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Order {{order_id}}</title></head>
+<body>
+  <table width="100%" cellspacing="0" cellpadding="8">
+    <tr><td colspan='2'><h1 id="fixture-title">Thanks for your order</h1></td></tr>
+    <tr><td rowspan="2">Delivery</td><td>{{address_line_1}}</td></tr>
+    <tr><td>{{city}} &nbsp; {{postal_code}}</td></tr>
+    <tr><td colspan="2">
+      <p id="mixed-copy">Please <em>keep this receipt</em> for your records.</p>
+      <!--[if mso]><p>Order {{order_id}}</p><![endif]-->
+    </td></tr>
+  </table>
+</body>
+</html>

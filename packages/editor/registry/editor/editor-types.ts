@@ -63,6 +63,8 @@ export interface VisualHtmlEditorProps {
   brandHref?: string;
   documentTitle?: string;
   toolbarContent?: React.ReactNode;
+  /** Associate the shared workspace with the active tab in a host-provided tablist. */
+  workspacePanel?: { id: string; labelledBy: string };
   navigationRail?: React.ReactNode;
   /** Additional unsaved workspace changes, such as deck structure or another slide. */
   workspaceDirty?: boolean;
@@ -76,6 +78,8 @@ export interface VisualHtmlEditorProps {
   onSelectionChange?: (selection: EditorSelectionChange) => void;
   /** Reports a non-empty text range and its current formatting, or null when it collapses. */
   onTextSelectionChange?: (selection: EditorTextSelection | null) => void;
+  /** Local edits that have not yet reached the controller. Use alongside the document dirty state. */
+  onPendingEditChange?: (pending: 'source' | 'text' | null) => void;
   onExport?: (html: string) => void;
   onExportRequest?: () => void | Promise<void>;
 }
