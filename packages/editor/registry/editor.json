@@ -50,7 +50,8 @@
     "workspace/stage.tsx",
     "workspace/toolbar.tsx",
     "workspace/use-files.ts",
-    "workspace/use-shortcuts.ts"
+    "workspace/use-shortcuts.ts",
+    "workspace/validation-summary.tsx"
   ],
   "hashes": {
     "LICENSE.visual-html": "8ee60a164760c00487b7aa2acd8cba878b7231063841bf654d9d58bb379a2c86",
@@ -72,7 +73,7 @@
     "element-behavior.ts": "7af68881195cef1dd285852e9bb87c1c4e6e4f55096efa510e9393e453ab990f",
     "html-editor.tsx": "80775e4a440cae08a2060a1da40434d2f957e6dffdd0c09b558716f2e9642aec",
     "import/html-import-dialog.tsx": "8e490e8d143dff7e059a46cb5ecd42c7393370da863d9b133b78c5be03de7835",
-    "import/use-html-import.ts": "928b04dfbe034a3d8995331e06c7d5f8f778016ce217ca81a3cb7db4db55b894",
+    "import/use-html-import.ts": "799a9909584b57364401232f7730628b29a7674a2f469ac646f289a4427bc8e2",
     "index.ts": "15efe44e96033f92eb18caf11c8d1507b592cb23b2dcfd1f817c2bb10c18bd2d",
     "inspector/body.tsx": "3b5b2443c407e55ad68a23b18bc60a1bfe2467c8d4331fed13c56f6f0d9cc195",
     "inspector/controls.tsx": "55a0b6382f8ce0ad184f34080f7e92e5d294cb55396a40d9afb113f0dcba64ee",
@@ -82,18 +83,19 @@
     "outline/component-outline.tsx": "968c0a1a683ebfdf8e47015027d085690125d059df3a182c84dc10a313358a25",
     "outline/use-outline.ts": "525834b2ebfbcf97f2b72cb30684d99123e0aea74324046edd378be13ca6a343",
     "source-node.ts": "6d7ddc94523998fbb0ff37992f45ea2338b5887ddd42f7b7390dfebda1c70bb1",
-    "styles.css": "a716f2127a9b80473df5a96c6efc982780726daca345c35bb57fa763a8352c44",
+    "styles.css": "22b9364363f5f73e556ede2a30967ab2f28caf954b449800e48c77274ec155e1",
     "styles.css.d.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
     "use-editor-snapshot.ts": "201237da75139579ae40f220fc440a6903d5521d264b9a08442bc56cc3e51d4b",
     "use-html-editor.ts": "d9808b37621f8c97d5cc506c18b582a31ff528ae02595e085848ee85dc0f049f",
-    "visual-html-editor.tsx": "ecf1bb4163c5d9ea46e51b2b94bd4ffeb4432ea67f2b1ee83d2d4ae7c9537f32",
+    "visual-html-editor.tsx": "7b23a2a9ae935458f06de7a8c69fc70895ff42e3a289d7b8b040f5ed64d5f12a",
     "workspace/browser-files.ts": "23fe8479005fb5c90e00fb8bc85b8ca0c2312411fb302136050aa0e9839a21ae",
     "workspace/navigator.tsx": "8fc2cfe0ea0ba1a6079f634e0aa337a02ef33bf8421c275951d4bde091696962",
     "workspace/selection-toolbar.tsx": "ddf22cbb6c62cc832ba1bc88d087aa38745a4aaf9cd33919783e3cfd40fb06c2",
     "workspace/sidebar.tsx": "a9f467cecc59d77508838f490f774083da3246afbc2b8a2b8ef3e9868bbc1102",
-    "workspace/stage.tsx": "1b39711db7a6adfcf1527c934393d60f5f65365df656758a73d5ab193853932c",
+    "workspace/stage.tsx": "ea264e5b1e1167b0668fcf1fa0e14f74a03dfcce0d60b3e8fdfee9aeeb5893c9",
     "workspace/toolbar.tsx": "dd9ca79569085d17d8217f49f7df9a1a75f3ee3fadc8e8d5486fd5d2be21a632",
-    "workspace/use-files.ts": "a630d8e15ad13b3ed4edaf2a1f41a8c68dc14454b62db491e5776ac63c3fe4b0",
-    "workspace/use-shortcuts.ts": "3931b914ef4b16f8f63a70d1e5f7120923b70609942b7f9025932339426f08c4"
+    "workspace/use-files.ts": "b7391384778ffed3781321b2a3611b8db6fc8d156f8a309841a3489c4e4a64f9",
+    "workspace/use-shortcuts.ts": "3931b914ef4b16f8f63a70d1e5f7120923b70609942b7f9025932339426f08c4",
+    "workspace/validation-summary.tsx": "23c7eb8a2a636044620fac6587019aa7d714c361dda76e112884be016bddcd59"
   }
 }

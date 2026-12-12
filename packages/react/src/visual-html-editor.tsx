@@ -1,5 +1,7 @@
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { Check } from 'lucide-react';
+import type { SourceRange } from '@visual-html/core';
+import { ValidationSummary } from './workspace/validation-summary.js';
 import type { VisualHtmlEditorHandle, VisualHtmlEditorProps } from './editor-types.js';
 import type { ElementBehaviorResolver } from './element-behavior.js';
 import { useEditorSnapshot } from './use-editor-snapshot.js';
@@ -73,6 +75,8 @@ export const VisualHtmlEditor = forwardRef<VisualHtmlEditorHandle, VisualHtmlEdi
   const htmlImportButtonRef = useRef<HTMLButtonElement>(null);
   const transientStatusIdRef = useRef(0);
   const [mode, setMode] = useState<'visual' | 'source'>('visual');
+  const sourceRef = useRef<HTMLTextAreaElement>(null);
+  const [sourceRange, setSourceRange] = useState<SourceRange | null>(null);
   const [sourceDraft, setSourceDraft] = useState(snapshot.html);
   const [notice, setNotice] = useState<string | null>(null);
   const [transientStatus, setTransientStatus] = useState<TransientStatus | null>(null);
@@ -175,16 +179,29 @@ export const VisualHtmlEditor = forwardRef<VisualHtmlEditorHandle, VisualHtmlEdi
     beforeExport: commitPendingEdits
   });
 
-  const openSource = useCallback(async () => {
+  useEffect(() => {
+    const textarea = sourceRef.current;
+    if (!textarea || !sourceRange) return;
+    // Textarea selection uses LF offsets, even for CRLF source documents.
+    const offset = (index: number) => sourceDraft.slice(0, index).replaceAll('\r\n', '\n').length;
+    textarea.focus();
+    textarea.setSelectionRange(offset(sourceRange.start), offset(sourceRange.end));
+    setSourceRange(null);
+  }, [sourceDraft, sourceRange]);
+
+  const openSource = useCallback(async (range?: SourceRange) => {
     try {
       await commitPendingEdits();
-      setSourceDraft(controller.getSnapshot().html);
+      const current = controller.getSnapshot();
+      setSourceRange(range && current.revision === snapshot.revision ? { ...range } : null);
+      setSourceDraft(current.html);
+      setNotice(null);
       setMode('source');
       selectNode(null);
     } catch (error) {
       setNotice(error instanceof Error ? error.message : 'Unable to open the HTML source.');
     }
-  }, [commitPendingEdits, controller, selectNode]);
+  }, [commitPendingEdits, controller, selectNode, snapshot.revision]);
 
   const applySource = useCallback(async () => {
     if (readOnly) return;
@@ -234,7 +251,7 @@ export const VisualHtmlEditor = forwardRef<VisualHtmlEditorHandle, VisualHtmlEdi
         htmlImportButtonRef={htmlImportButtonRef} htmlInputRef={htmlInputRef} imageInputRef={imageInputRef}
         exportHtml={exportHtml} importAdapter={importAdapter} prepareHtmlImport={prepareHtmlImport} handleImage={handleImage}
         mode={mode} sourcePending={sourcePending} canUndo={!readOnly && !sourcePending && (snapshot.canUndo || textEditing.textHistoryState.canUndo)}
-        canRedo={!readOnly && !sourcePending && (snapshot.canRedo || textEditing.textHistoryState.canRedo)} openSource={openSource} returnToCanvas={returnToCanvas}
+        canRedo={!readOnly && !sourcePending && (snapshot.canRedo || textEditing.textHistoryState.canRedo)} openSource={() => void openSource()} returnToCanvas={returnToCanvas}
         runHistory={textEditing.runtime.runHistory} preserveActiveTextEdit={(event) => { if (textEditing.runtime.activeRichTextEditRef.current) event.preventDefault(); }}
         onImage={() => imageInputRef.current?.click()} />
 
@@ -257,14 +274,19 @@ export const VisualHtmlEditor = forwardRef<VisualHtmlEditorHandle, VisualHtmlEdi
         <EditorStage documentTitle={documentTitle} mode={mode} readOnly={readOnly} sourcePending={sourcePending}
           cancelSource={() => { setNotice(null); setMode('visual'); }} profile={editorSnapshot.profile}
           selectedNode={selectedNode} selection={canvasSelection} textEditing={textEditing} layout={layout}
-          sourceDraft={sourceDraft} setSourceDraft={setSourceDraft} applySource={applySource} />
+          sourceRef={sourceRef} sourceDraft={sourceDraft} setSourceDraft={setSourceDraft} applySource={applySource} />
 
         <EditorSidebar snapshot={editorSnapshot} selectedNode={selectedNode}
           outline={outline} inspector={inspector}
           elementBehaviorResolvers={elementBehaviorResolvers} sidebarHeader={sidebarHeader}
           onImage={() => imageInputRef.current?.click()} readOnly={readOnly} />
       </div>
-      <footer className="vhe-status"><span className="vhe-status__save" data-dirty={dirty}><i />{sourcePending ? 'Unapplied source changes' : dirty ? 'Unsaved changes' : 'Saved checkpoint'}</span><span className="vhe-status__hint">{readOnly ? 'Read-only preview' : 'Your canvas. Your source. Your control.'}</span><span className="vhe-status__validation">{snapshot.issues.length === 0 && <Check size={12} aria-hidden="true" />}{snapshot.issues.length} validation issue{snapshot.issues.length === 1 ? '' : 's'}</span></footer>
+      <footer className="vhe-status">
+        <span className="vhe-status__save" data-dirty={dirty}><i />{sourcePending ? 'Unapplied source changes' : dirty ? 'Unsaved changes' : 'Saved checkpoint'}</span>
+        <span className="vhe-status__hint">{readOnly ? 'Read-only preview' : 'Your canvas. Your source. Your control.'}</span>
+        <ValidationSummary issues={snapshot.issues} sourcePending={sourcePending}
+          showSource={editorSnapshot.profile.capabilities.editSource ? openSource : undefined} />
+      </footer>
     </div>
   );
 });

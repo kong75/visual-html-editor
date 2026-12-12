@@ -156,7 +156,7 @@ export function EditorPage({ hasUnsavedChanges }: { hasUnsavedChanges: { current
       const controller = await EditorController.create({ html: slide.html, profile: showcaseProfiles.slides.profile });
       const blocking = controller.getSnapshot().issues.filter((issue) => issue.severity === 'blocking');
       if (blocking.length > 0) {
-        throw new Error(`Export blocked: slide “${slide.title ?? slide.id}” has ${blocking.length} policy issue${blocking.length === 1 ? '' : 's'}. Fix them before exporting the deck.`);
+        throw new Error(`Export blocked: slide “${slide.title ?? slide.id}” has ${blocking.length} policy issue${blocking.length === 1 ? '' : 's'}. ${blocking[0].message} Open this slide to review its issues.`);
       }
     }
     if (deckController.getSnapshot().revision !== revision) {

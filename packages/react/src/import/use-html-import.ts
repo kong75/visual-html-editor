@@ -52,12 +52,12 @@ export function useHtmlImport({ controller, profile, dirty, documentTitle, impor
         : await (async (): Promise<HtmlImportPreview> => {
           const candidate = await EditorController.create({ profile, html: input.html });
           const issues = candidate.getSnapshot().issues;
-          const blocking = issues.filter((issue) => issue.severity === 'blocking').length;
-          return {
-            warnings: blocking > 0
-              ? [`This file contains ${blocking} policy issue${blocking === 1 ? '' : 's'}. It can be edited, but export will remain blocked until they are resolved.`]
-              : []
-          };
+          const blocking = issues.filter((issue) => issue.severity === 'blocking');
+          const warnings = [...new Set(issues.map((issue) => issue.message))].slice(0, 3);
+          if (blocking.length) {
+            warnings.unshift(`You can edit this file. Resolve ${blocking.length} blocking issue${blocking.length === 1 ? '' : 's'} before export.`);
+          }
+          return { warnings };
         })();
 
       setPendingHtmlImport({
