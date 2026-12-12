@@ -4,6 +4,7 @@ This project follows semantic versioning once packages are published.
 
 ## Unreleased
 
+- Protect unapplied source edits and report local typing or source drafts to React hosts through `onPendingEditChange`.
 - Export `BrandMark` from `@visual-html/react` so host applications can share the mark through the public package entry point.
 
 ## 0.1.0-alpha.1 - 2026-09-15

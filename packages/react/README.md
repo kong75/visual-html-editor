@@ -16,6 +16,8 @@ import '@visual-html/react/styles.css';
 
 Use `VisualHtmlEditor` when the host owns an `EditorController` directly. Use `HtmlEditor` or `useHtmlEditor` for a managed React lifecycle.
 
+Use `onPendingEditChange` alongside the document dirty state when guarding navigation. It reports `'text'`, `'source'` or `null`. Apply or cancel a pending source draft before replacing its controller.
+
 Keep an `HtmlEditorHandle` ref and call `flush()` before saving, navigation, or close. It commits active inline typing and waits for asynchronous `onChange` callbacks. Pass `baseUrl` to resolve relative preview assets without changing exported source. Toggle `readOnly` to keep preview, selection, and outline available while disabling editing.
 
 The package includes the visual canvas, component selector, contextual inspector, mixed-text wording and selected-range formatting, reviewed HTML import, source mode, image adapter support, transaction-level callbacks, and optional `DeckNavigator`.

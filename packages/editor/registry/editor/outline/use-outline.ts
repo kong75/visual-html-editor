@@ -11,10 +11,10 @@ interface EditorOutlineOptions {
   selectedKey: NodeKey | null;
   selection: Pick<CanvasSelectionRuntime, 'iframeRef' | 'selectNode' | 'updateOverlay'>;
   elementBehaviorResolvers: readonly ElementBehaviorResolver[];
-  setMode: (mode: 'visual' | 'source') => void;
+  returnToCanvas: () => boolean;
 }
 
-export function useEditorOutline({ controller, snapshot, selectedKey, selection, elementBehaviorResolvers, setMode }: EditorOutlineOptions) {
+export function useEditorOutline({ controller, snapshot, selectedKey, selection, elementBehaviorResolvers, returnToCanvas }: EditorOutlineOptions) {
   const { iframeRef, selectNode, updateOverlay } = selection;
   const [collapsedOutlineKeys, setCollapsedOutlineKeys] = useState<Set<NodeKey>>(() => initialCollapsedOutlineKeys(snapshot.nodes, elementBehaviorResolvers));
   const elementBehaviorResolversRef = useRef(elementBehaviorResolvers);
@@ -31,14 +31,14 @@ export function useEditorOutline({ controller, snapshot, selectedKey, selection,
   );
 
   const selectOutlineNode = useCallback((key: NodeKey) => {
-    setMode('visual');
+    if (!returnToCanvas()) return;
     selectNode(key);
     requestAnimationFrame(() => requestAnimationFrame(() => {
       const element = queryRuntimeElement(iframeRef.current, key);
       element?.scrollIntoView({ block: 'center', inline: 'center' });
       updateOverlay(true);
     }));
-  }, [selectNode, updateOverlay]);
+  }, [iframeRef, returnToCanvas, selectNode, updateOverlay]);
 
   const toggleOutlineNode = useCallback((key: NodeKey) => {
     setCollapsedOutlineKeys((current) => {

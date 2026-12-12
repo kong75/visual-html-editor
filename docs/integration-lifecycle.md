@@ -46,6 +46,8 @@ async function saveAndClose() {
 <HtmlEditor ref={editorRef} value={html} profile={webProfile} onChange={({ html }) => setHtml(html)} />
 ```
 
+Use `onPendingEditChange` to track local edits before they reach the controller. It reports `'source'` for an unapplied source draft, `'text'` during modified inline typing and `null` when neither is pending. Combine it with the controller’s dirty state for navigation warnings. Keep the editor mounted while a source draft is pending and ask the user to Apply or Cancel before changing controllers.
+
 Source mode keeps an explicit Apply/Cancel decision. `flush()` rejects while an unapplied source draft is open so a host cannot silently save stale content.
 
 ## Validate and publish

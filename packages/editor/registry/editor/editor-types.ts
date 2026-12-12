@@ -76,6 +76,8 @@ export interface VisualHtmlEditorProps {
   onSelectionChange?: (selection: EditorSelectionChange) => void;
   /** Reports a non-empty text range and its current formatting, or null when it collapses. */
   onTextSelectionChange?: (selection: EditorTextSelection | null) => void;
+  /** Local edits that have not yet reached the controller. Use alongside the document dirty state. */
+  onPendingEditChange?: (pending: 'source' | 'text' | null) => void;
   onExport?: (html: string) => void;
   onExportRequest?: () => void | Promise<void>;
 }

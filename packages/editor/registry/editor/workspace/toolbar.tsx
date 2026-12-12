@@ -24,13 +24,14 @@ interface EditorToolbarProps extends Pick<VisualHtmlEditorProps, 'brandHref' | '
   canUndo: boolean;
   canRedo: boolean;
   openSource: () => void;
-  setMode: (mode: 'visual' | 'source') => void;
+  sourcePending: boolean;
+  returnToCanvas: () => boolean;
   runHistory: (direction: 'undo' | 'redo') => void;
   preserveActiveTextEdit: React.PointerEventHandler<HTMLButtonElement>;
   onImage: () => void;
 }
 
-export function EditorToolbar({ brandHref, documentTitle, toolbarContent, profile, aspect, setAspectId, htmlImportButtonRef, htmlInputRef, imageInputRef, exportHtml, importAdapter, prepareHtmlImport, handleImage, mode, canUndo, canRedo, openSource, setMode, runHistory, preserveActiveTextEdit, onImage }: EditorToolbarProps) {
+export function EditorToolbar({ brandHref, documentTitle, toolbarContent, profile, aspect, setAspectId, htmlImportButtonRef, htmlInputRef, imageInputRef, exportHtml, importAdapter, prepareHtmlImport, handleImage, mode, canUndo, canRedo, openSource, sourcePending, returnToCanvas, runHistory, preserveActiveTextEdit, onImage }: EditorToolbarProps) {
   return (
     <header className="vhe-toolbar">
       {brandHref ? (
@@ -71,9 +72,9 @@ export function EditorToolbar({ brandHref, documentTitle, toolbarContent, profil
       <div className="vhe-toolbar__spacer" />
       <div className="vhe-toolbar__editing-tools" role="toolbar" aria-label="Editing tools">
         <div className="vhe-inspector__tool-group">
-          {profile.capabilities.insertImages && <button type="button" className="vhe-tool-button" onClick={onImage} aria-label="Image" title="Insert image"><ImagePlus size={15} strokeWidth={1.8} aria-hidden="true" /></button>}
+          {profile.capabilities.insertImages && <button type="button" className="vhe-tool-button" disabled={mode === 'source'} onClick={onImage} aria-label="Image" title="Insert image"><ImagePlus size={15} strokeWidth={1.8} aria-hidden="true" /></button>}
           {profile.capabilities.editSource && (
-            <button type="button" className={`vhe-tool-button${mode === 'source' ? ' vhe-tool-button--active' : ''}`} onClick={mode === 'visual' ? openSource : () => setMode('visual')} aria-label={mode === 'visual' ? 'Source' : 'Visual'} title={mode === 'visual' ? 'Edit HTML source' : 'Return to canvas'}>
+            <button type="button" className={`vhe-tool-button${mode === 'source' ? ' vhe-tool-button--active' : ''}`} onClick={mode === 'visual' ? openSource : returnToCanvas} aria-label={mode === 'visual' ? 'Source' : 'Visual'} title={mode === 'visual' ? 'Edit HTML source' : 'Return to canvas'}>
               {mode === 'visual' ? <Code2 size={14} strokeWidth={1.8} aria-hidden="true" /> : <Eye size={14} strokeWidth={1.8} aria-hidden="true" />}
             </button>
           )}
@@ -85,11 +86,11 @@ export function EditorToolbar({ brandHref, documentTitle, toolbarContent, profil
       </div>
       <div className="vhe-toolbar__actions">
         {profile.capabilities.importHtml && (
-          <button ref={htmlImportButtonRef} type="button" className="vhe-button vhe-toolbar__action vhe-toolbar__action--import" aria-label="Import HTML" title="Import HTML" onClick={() => htmlInputRef.current?.click()}><Upload size={15} strokeWidth={1.8} aria-hidden="true" /><span>Import HTML</span></button>
+          <button disabled={sourcePending} ref={htmlImportButtonRef} type="button" className="vhe-button vhe-toolbar__action vhe-toolbar__action--import" aria-label="Import HTML" title="Import HTML" onClick={() => htmlInputRef.current?.click()}><Upload size={15} strokeWidth={1.8} aria-hidden="true" /><span>Import HTML</span></button>
         )}
         <button type="button" className="vhe-button vhe-button--primary vhe-toolbar__action vhe-toolbar__action--export" aria-label="Export HTML" title="Export HTML" onClick={exportHtml}><Download size={15} strokeWidth={1.8} aria-hidden="true" /><span>Export HTML</span></button>
       </div>
-      <input ref={htmlInputRef} className="vhe-hidden" type="file" accept={importAdapter?.accept ?? '.html,.htm,text/html,application/xhtml+xml'} aria-label="Import HTML file" onChange={prepareHtmlImport} />
+      <input disabled={sourcePending} ref={htmlInputRef} className="vhe-hidden" type="file" accept={importAdapter?.accept ?? '.html,.htm,text/html,application/xhtml+xml'} aria-label="Import HTML file" onChange={prepareHtmlImport} />
       <input ref={imageInputRef} className="vhe-hidden" type="file" accept="image/*" aria-label="Choose image file" onChange={handleImage} />
     </header>
   );
