@@ -2,6 +2,12 @@
 
 Framework-neutral source engine for Visual HTML.
 
+```bash
+npm install @visual-html/core@next
+```
+
+Use the `next` tag for the public alpha. Node.js 20.19.0 or newer is required. The package ships ESM and TypeScript declarations.
+
 ```ts
 import { EditorController, emailProfile, extendEditorProfile } from '@visual-html/core';
 
@@ -29,8 +35,6 @@ The package provides profiles, parsed source nodes, policy validation, typed com
 
 The repository includes detailed custom-profile and headless-integration guides.
 
-## Installation and compatibility
+## Compatibility and guides
 
-This package is in private alpha preparation and has not been published to npm. Use the workspace or the packed-consumer workflow until the first release. Node.js 20.19.0+ is required; the package ships ESM and TypeScript declarations.
-
-See the [integration guides](https://github.com/kong75/visual-html-editor/tree/main/docs), [compatibility policy](https://github.com/kong75/visual-html-editor/blob/main/docs/compatibility.md), and [release notes](https://github.com/kong75/visual-html-editor/blob/main/CHANGELOG.md). Repository links require collaborator access while the source is private.
+See the [integration guides](https://github.com/kong75/visual-html-editor/tree/main/docs), [compatibility policy](https://github.com/kong75/visual-html-editor/blob/main/docs/compatibility.md), and [release notes](https://github.com/kong75/visual-html-editor/blob/main/CHANGELOG.md).

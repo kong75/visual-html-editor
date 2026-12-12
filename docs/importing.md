@@ -2,6 +2,10 @@
 
 Visual HTML keeps the active profile explicit. The editor does not guess whether a file is an email, web document, or slide deck; the host chooses the profile before the user imports.
 
+In the showcase, choose **Try your HTML** and set **Import as** before choosing a file. Use Slides for a supported `<deck-stage>` deck. If a file is reviewed under the wrong profile, cancel and change the profile before trying again. After import, select the validation count to read the issues. **Show in source** selects the affected HTML when a source range is available and source editing is enabled.
+
+The showcase warns before leaving with unexported edits. Starting a download sets a checkpoint for that document or deck. The browser can still cancel a download, so check that the file arrived before closing the editor. Embedded applications own their own save and navigation policies.
+
 ## Default document import
 
 The default React workspace shows **Import HTML** when `profile.capabilities.importHtml` is enabled. It:

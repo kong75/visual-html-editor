@@ -2,6 +2,12 @@
 
 Default React workspace for Visual HTML.
 
+```bash
+npm install @visual-html/react@next @visual-html/core@next
+```
+
+Use the `next` tag for the public alpha. Node.js 20.19.0 or newer is required. The package ships ESM and TypeScript declarations.
+
 ```tsx
 import { emailProfile } from '@visual-html/core';
 import { HtmlEditor } from '@visual-html/react';
@@ -54,10 +60,8 @@ Use `elementBehaviorResolvers` to override semantic labels and whether a source 
 
 React and React DOM are peer dependencies. Create the document controller with `@visual-html/core` and keep it stable for the lifetime of the editing session.
 
-## Installation and compatibility
-
-This package is in private alpha preparation and has not been published to npm. Use the workspace or the packed-consumer workflow until the first release. Node.js 20.19.0+ is required; the package ships ESM and TypeScript declarations.
+## Compatibility and guides
 
 React and React DOM support `^18.2.0 || ^19.0.0`; keep their versions aligned. Import `@visual-html/react/styles.css` in the host application.
 
-See the [integration lifecycle](https://github.com/kong75/visual-html-editor/blob/main/docs/integration-lifecycle.md), [HTML compatibility matrix](https://github.com/kong75/visual-html-editor/blob/main/docs/html-compatibility.md), and [release notes](https://github.com/kong75/visual-html-editor/blob/main/CHANGELOG.md). Repository links require collaborator access while the source is private.
+See the [integration lifecycle](https://github.com/kong75/visual-html-editor/blob/main/docs/integration-lifecycle.md), [HTML compatibility matrix](https://github.com/kong75/visual-html-editor/blob/main/docs/html-compatibility.md), and [release notes](https://github.com/kong75/visual-html-editor/blob/main/CHANGELOG.md).

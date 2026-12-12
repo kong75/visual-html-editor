@@ -1,9 +1,12 @@
 # Changelog
 
-This project follows semantic versioning once packages are published.
+See the [versioning policy](./docs/versioning.md) for prerelease compatibility.
 
 ## Unreleased
 
+- Show validation messages during import and export, and jump to affected HTML from the issue list.
+- Warn before leaving unexported showcase work, checkpoint downloads, and clear stale export messages.
+- Let users choose an import profile before opening a file. Fix the Web sample’s export and mobile layout.
 - Support keyboard navigation between showcase profiles and connect host tabs to the editor with `workspacePanel`.
 - Protect unapplied source edits and report local typing or source drafts to React hosts through `onPendingEditChange`.
 - Export `BrandMark` from `@visual-html/react` so host applications can share the mark through the public package entry point.

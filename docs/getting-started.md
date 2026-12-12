@@ -4,35 +4,29 @@ Visual HTML adds visual editing to existing HTML. Start by editing a sample, the
 
 ## Run the editor
 
-Clone this repository using its **Code** menu, or download and extract the ZIP. Open a terminal in the repository folder. Use Node.js 24.11.1 (pinned in `.nvmrc`) and pnpm 12.4.1; see [development setup](../CONTRIBUTING.md#development-setup) for toolchain details.
+[Try your HTML in the showcase](https://kong75.github.io/visual-html-editor/#/editor?import=1&profile=web) or [start with an example](https://kong75.github.io/visual-html-editor/#/editor). Choose Email for templates, Slides for supported `<deck-stage>` presentations, or Web for pages and fragments. Review [import issues](./importing.md) before replacing the example.
+
+Change some text, click outside it, then open **Source** to inspect the HTML. Apply or cancel source changes before returning to the canvas. **Export HTML** starts a download. Keep the file before leaving the showcase because the session lives in memory.
+
+To edit a local file in place, use Node.js 20.19.0 or newer and run the [CLI](../packages/editor/README.md) from the file's directory.
 
 ```bash
-npm install --global pnpm@12.4.1
-pnpm install --frozen-lockfile
-pnpm dev
+npx @visual-html/editor@next ./document.html
 ```
 
-Open the [local editor](http://127.0.0.1:4173/#/editor). Choose Email, Slides, or Web, click text to edit it, then select another element to commit the change. Try Undo and Export HTML. In Email or Web, use Import HTML to load your own file after reviewing its policy issues. See [importing](./importing.md) for slide-deck formats.
-
-The showcase resolves the packages from source. The project is pre-release; the examples below do not assume that packages are available on npm.
+The CLI resolves local assets relative to the file. Choose **Save file** to write changes to disk.
 
 ## Try the packaged React integration
 
-To evaluate the distributable packages in a separate React/Vite consumer, run this from the repository root after installing dependencies:
+In an existing React app with matching React and React DOM versions (`^18.2.0` or `^19.0.0`), install the public alpha from npm. Use Node.js 20.19.0 or newer.
 
 ```bash
-pnpm test:consumers
+npm install @visual-html/react@next @visual-html/core@next
 ```
 
-This builds and packs the three packages, installs them into clean headless and React/Vite consumers, and checks both integrations. The generated React example is in `.artifacts/consumer-tests/react-vite`. Launch it with:
+Copy the [controlled workspace](#controlled-react-workspace) below, including the stylesheet import. Render it with `<Editor initialSource="<h1>Hello</h1>" />`. Edit the heading and click outside it to commit. The callback updates React state. Connect it to your storage to keep changes across reloads.
 
-```bash
-pnpm --dir .artifacts/consumer-tests/react-vite exec vite --host 127.0.0.1 --port 4174
-```
-
-Open the [packaged example](http://127.0.0.1:4174). Use its generated `package.json` as a reference for local tarball dependencies and pnpm overrides in your own app. All three packages are pinned to local tarballs so workspace dependencies do not require an unpublished npm package. Keep React, React DOM, and the editor stylesheet in your host application.
-
-The consumer command recreates `.artifacts/consumer-tests` on each run. Copy an example outside that generated folder before adapting it for your product. The maintained source example is in [tests/consumers/react-vite](../tests/consumers/react-vite).
+The `next` tag tracks the latest prerelease. The hosted showcase follows the main branch and may include [unreleased changes](../CHANGELOG.md#unreleased). To work on the repository, follow [development setup](../CONTRIBUTING.md#development-setup). Contributors can use `pnpm test:consumers` to verify local tarballs against the [React/Vite example](../tests/consumers/react-vite).
 
 ## Choose an integration level
 

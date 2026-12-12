@@ -4,9 +4,9 @@ This is the current delivery plan. Historical requirements and sequencing propos
 
 ## Implemented alpha foundation
 
-- Core, deck, and React packages with a source-first transaction model.
+- [First public alpha](https://github.com/kong75/visual-html-editor/releases/tag/v0.1.0-alpha.1) of core, deck, React, and the local file CLI on npm.
 - Controlled React integration, typed controller events, and external-update policies.
-- Mixed-text wording edits and source-preserving Bold formatting.
+- Mixed-text wording edits with bold, italic, underline, and strikethrough formatting.
 - Reviewed HTML and deck import, nested layer selection, and drag/resize operations.
 - Packed consumer checks, declaration-graph snapshots, package-size budgets, and versioning guidance.
 - Configured Chromium, Firefox, and WebKit CI, plus React-major and Node-runtime consumer jobs.
@@ -16,13 +16,14 @@ Configured checks describe repository automation; passing release evidence comes
 
 ## Alpha follow-up
 
-- Complete the first prerelease cycle and verify packages from the registry.
+- Repeat the [registry smoke tests](./RELEASING.md) on each coordinated release.
+- Observe first-time users importing a document, making one edit, and checking the export. Test whether a source diff helps them verify the change and whether an inline editor helps them start faster than the demo link.
 - Collect real host integrations and representative customer-supplied fixtures.
 - Add deterministic compatibility diagnostics for unsupported or partially editable HTML.
 
 ## Beta
 
-- Additional built-in rich-text controls for italic, underline, strike, and links; rich clipboard import.
+- Link editing controls and rich clipboard import.
 - Layer locking, ordering controls, and interaction customization.
 - Composable inspector controls and React primitives.
 - External stylesheet policy and multi-file workspace experiments.
