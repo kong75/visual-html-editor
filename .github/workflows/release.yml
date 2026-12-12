@@ -88,8 +88,22 @@ jobs:
           npm publish ".artifacts/consumer-tests/tarballs/visual-html-react-${RELEASE_TAG#v}.tgz" --access public --tag next
           npm publish ".artifacts/consumer-tests/tarballs/visual-html-editor-${RELEASE_TAG#v}.tgz" --access public --tag next
 
-      - name: Verify registry versions
+      - name: Verify registry tarballs
+        timeout-minutes: 10
+        shell: bash
         run: |
+          downloads=$(mktemp -d)
           for package in core deck react editor; do
-            test "$(npm view "@visual-html/${package}@${RELEASE_TAG#v}" version)" = "${RELEASE_TAG#v}"
+            spec="@visual-html/${package}@next"
+            expected="visual-html-${package}-${RELEASE_TAG#v}.tgz"
+            until file=$(npm pack "$spec" --ignore-scripts --prefer-online --fetch-retries=0 \
+              --silent --pack-destination "$downloads") && [[ "$file" == "$expected" ]]; do
+              echo "Waiting for $spec to serve $expected"
+              sleep 15
+            done
+            if ! cmp -s ".artifacts/consumer-tests/tarballs/$expected" "$downloads/$expected"; then
+              echo "::error::$spec differs from the tested tarball"
+              exit 1
+            fi
+            echo "Verified $spec against $expected"
           done

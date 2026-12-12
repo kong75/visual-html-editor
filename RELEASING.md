@@ -79,6 +79,8 @@ Core and deck are independent; publish both before React, which depends on them.
 
 ## Verify the registry release
 
+The registry can take several minutes to show accepted uploads. The workflow retries downloads from `@next` every 15 seconds for up to 10 minutes across all four packages. Each downloaded tarball must match the tested artifact byte for byte. A mismatch stops verification immediately. If verification times out, check the registry and the saved tarballs using the steps below before considering another publish. Rerunning the entire job repeats the upload commands.
+
 ```bash
 npm view @visual-html/core@0.1.0-alpha.1 version dist.integrity repository
 npm view @visual-html/deck@0.1.0-alpha.1 version dist.integrity repository
