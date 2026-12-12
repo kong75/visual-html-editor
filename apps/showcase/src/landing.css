@@ -65,8 +65,19 @@
 .landing-example-tabs button[aria-pressed='true'] { border-color: #d7d1df; color: #33283f; background: #fff; box-shadow: 0 2px 4px #30203b07; }
 .landing-example-tabs button[aria-pressed='true'] > span { color: #806395; }
 .landing-example-tabs button:hover { color: #35203f; background: #ffffff80; }
-.demo-controls__hint { display: flex; align-items: center; gap: 7px; color: #6e5e7c; font-size: 7px; letter-spacing: 1px; }
-.demo-controls__hint > span { width: 4px; height: 4px; border-radius: 50%; background: #8d749f; }
+.demo-live-button { display: inline-flex; align-items: center; justify-content: center; gap: 13px; flex: none; min-height: 40px; padding: 0 18px; border: 0; border-radius: 99px; background: #352641; color: #fff; font-size: 12px; font-weight: 600; cursor: pointer; }
+.demo-live-button svg { width: 16px; height: 16px; }
+.demo-live-button:hover { background: #60417a; }
+.demo-live-button:focus-visible { outline: 2px solid #60417a; outline-offset: 3px; }
+.demo-live .demo-controls p { margin: 0; font-size: 13px; line-height: 1.5; }
+.demo-live .editor-page { border-radius: 14px; border: 1px solid #d7d0df; }
+@media (min-width: 901px) {
+  .demo-live .editor-page { min-height: 590px; height: clamp(590px, calc(100dvh - 110px), 940px); }
+}
+@media (max-width: 760px) {
+  .demo-controls { flex-wrap: wrap; gap: 12px; }
+  .demo-live-button { width: 100%; }
+}
 .landing-motion__window { overflow: hidden; border: 1px solid #c8c2d0; border-radius: 9px; background: #fff; box-shadow: 0 40px 70px -35px #372a4845, 0 5px 10px #372a4808; }
 
 .demo-brand { display: flex; align-items: center; gap: 9px; }
@@ -135,7 +146,7 @@
   .section-wrap, .landing-nav, .landing-hero { width: calc(100% - 64px); }.landing-nav nav { gap: 22px; padding-left: 0; }.landing-nav { gap: 20px; }.landing-nav nav a:nth-child(3) { display: none; }
   .landing-hero { min-height: 670px; padding-top: 80px; }.hero-art { top: 76px; left: 37%; width: 96%; }.landing-hero h1 { font-size: 9.2vw; }
   .format-strip { padding-inline: 32px; gap: 20px; }.format-strip > div { gap: 10px; font-size: 12px; }.format-strip > span { font-size: 7px; }
-  .landing-demo.section-wrap { padding: 80px 32px 42px; }.demo-controls__hint { display: none; }
+  .landing-demo.section-wrap { padding: 80px 32px 42px; }
 
   .principles-grid { gap: 13px; }.principle-art { height: 210px; }.principle-card__copy { padding: 23px 20px 27px; }.principle-card h3 { font-size: 15px; }.principle-card p { font-size: 10px; }.direct-art__text { font-size: 22px; }.direct-art__text em { font-size: 33px; }.source-art { padding-inline: 16px; }.source-art code { font-size: 8px; }.control-art { padding-inline: 17px; }
   .developer-section { gap: 45px; }.developer-section h2 { font-size: 40px; }.install-command { padding-inline: 16px; gap: 8px; }.install-command code { font-size: 10px; }

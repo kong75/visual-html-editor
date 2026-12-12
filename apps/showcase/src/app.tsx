@@ -19,7 +19,7 @@ export function App() {
   useEffect(() => {
     const handleRoute = (event: HashChangeEvent) => {
       const next = routeFromLocation();
-      if (next !== 'editor' && hasUnsavedChanges.current?.() &&
+      if (next !== route && hasUnsavedChanges.current?.() &&
         !window.confirm('Leave the editor and discard your unexported changes?')) {
         window.history.replaceState(window.history.state, '', event.oldURL);
         return;
@@ -28,7 +28,7 @@ export function App() {
     };
     window.addEventListener('hashchange', handleRoute);
     return () => window.removeEventListener('hashchange', handleRoute);
-  }, []);
+  }, [route]);
 
   useEffect(() => {
     document.title = route === 'landing' ? 'Visual HTML — Make HTML feel alive.' : 'Visual HTML Editor';
@@ -36,7 +36,7 @@ export function App() {
 
   return (
     <Suspense fallback={<div className="route-loading" role="status"><span><BrandMark /></span><p>Opening your workspace…</p></div>}>
-      {route === 'controlled' ? <ControlledPage /> : route === 'editor' ? <EditorPage hasUnsavedChanges={hasUnsavedChanges} /> : <LandingPage />}
+      {route === 'controlled' ? <ControlledPage /> : route === 'editor' ? <EditorPage hasUnsavedChanges={hasUnsavedChanges} /> : <LandingPage hasUnsavedChanges={hasUnsavedChanges} />}
     </Suspense>
   );
 }

@@ -4,6 +4,7 @@ See the [versioning policy](./docs/versioning.md) for prerelease compatibility.
 
 ## Unreleased
 
+- Try the real editor inside the landing page with the selected format and a warning before leaving unsaved work.
 - Review draft or committed HTML changes in the editor. Core exposes `getSourceBaseline()` for custom comparisons.
 
 - Show validation messages during import and export, and jump to affected HTML from the issue list.

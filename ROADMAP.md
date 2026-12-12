@@ -11,13 +11,14 @@ This is the current delivery plan. Historical requirements and sequencing propos
 - Packed consumer checks, declaration-graph snapshots, package-size budgets, and versioning guidance.
 - Configured Chromium, Firefox, and WebKit CI, plus React-major and Node-runtime consumer jobs.
 - Contributor documentation and focused internal React modules.
+- Inline live editor on the landing page and HTML change review for applied edits and drafts.
 
 Configured checks describe repository automation; passing release evidence comes from a run on the release commit.
 
 ## Alpha follow-up
 
 - Repeat the [registry smoke tests](./RELEASING.md) on each coordinated release.
-- Observe first-time users importing a document, making one edit, and checking the export. Test whether a source diff helps them verify the change and whether an inline editor helps them start faster than the demo link.
+- Observe first-time users trying the walkthrough and live editor. Check whether they can make a first edit unaided, identify exactly what changed in Review changes and export their own HTML. Record time to first edit, mistakes and requests for help. Use their feedback to refine both features.
 - Collect real host integrations and representative customer-supplied fixtures.
 - Add deterministic compatibility diagnostics for unsupported or partially editable HTML.
 
