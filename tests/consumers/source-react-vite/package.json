@@ -11,7 +11,7 @@
     "@vitejs/plugin-react": "^6.1.1",
     "react": "__REACT_VERSION__",
     "react-dom": "__REACT_VERSION__",
-    "vite": "^8.3.0"
+    "vite": "^8.3.3"
   },
   "devDependencies": {
     "@types/react": "__REACT_TYPES_VERSION__",

@@ -6,7 +6,9 @@ Visual HTML adds visual editing to existing HTML. Start by editing a sample, the
 
 [Try your HTML in the showcase](https://kong75.github.io/visual-html-editor/#/editor?import=1&profile=web) or [start with an example](https://kong75.github.io/visual-html-editor/#/editor). Choose Email for templates, Slides for supported `<deck-stage>` presentations, or Web for pages and fragments. Review [import issues](./importing.md) before replacing the example.
 
-Change some text, click outside it, then open **Source** to inspect the HTML. Use the text area's own Undo shortcut while editing source. Apply or cancel changes before returning to the canvas, where Undo works on whole document revisions. **Export HTML** starts a download. Keep the file before leaving the showcase because the session lives in memory.
+You can also [open the walkthrough](https://kong75.github.io/visual-html-editor/#playground), choose a format and select **Try live editor** to edit a sample on the same page.
+
+Change some text and click outside it. **Review changes** in the footer shows the changed source lines since the last load, import or checkpoint. In **Source**, it compares an unapplied draft with the current HTML. For very large changes, review the full text in **Source**. Use the text area's own Undo shortcut while editing source. Apply or cancel changes before returning to the canvas, where Undo works on whole document revisions. **Export HTML** starts a download. Keep the file before leaving the showcase because the session lives in memory.
 
 To edit a local file in place, use Node.js 20.19.0 or newer and run the [CLI](../packages/editor/README.md) from the file's directory.
 

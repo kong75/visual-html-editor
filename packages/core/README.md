@@ -35,6 +35,8 @@ The package provides profiles, parsed source nodes, policy validation, typed com
 
 The repository includes detailed custom-profile and headless-integration guides.
 
+Use `controller.getSourceBaseline()` to compare current HTML with the source at load, import or the last checkpoint. Import can start a new comparison while keeping the document dirty. Only call `createCheckpoint()` when the host has saved the document.
+
 ## Compatibility and guides
 
 See the [integration guides](https://github.com/kong75/visual-html-editor/tree/main/docs), [compatibility policy](https://github.com/kong75/visual-html-editor/blob/main/docs/compatibility.md), and [release notes](https://github.com/kong75/visual-html-editor/blob/main/CHANGELOG.md).

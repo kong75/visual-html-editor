@@ -134,8 +134,14 @@ const webCursorKeys = [...cursorKeys.filter(key => key.t <= 4.9).map(key => key.
   { t: 7.5, target: 'size', x: .5, y: .55 }, ...cursorKeys.filter(key => key.t >= 8.6 && key.t <= 13.95),
   { t: 15.7, target: 'mobile-viewport', x: .5, y: .5 }, { t: 17.9, target: 'mobile-viewport', x: .5, y: .5 }, ...cursorKeys.filter(key => key.t >= 18.9)];
 
-export function EditingDemo() {
-  const [format, setFormat] = useState<Format>('email');
+interface EditingDemoProps {
+  initialFormat: Format;
+  onTry: (format: Format) => void;
+  tryButton: React.Ref<HTMLButtonElement>;
+}
+
+export function EditingDemo({ initialFormat, onTry, tryButton }: EditingDemoProps) {
+  const [format, setFormat] = useState<Format>(initialFormat);
   const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [time, setTime] = useState(() => reduced ? DURATION : 0);
   const [playing, setPlaying] = useState(() => !reduced);
@@ -239,7 +245,7 @@ export function EditingDemo() {
   return <div className="editing-demo" ref={rootRef} data-playing={running} data-chapter={chapter} data-format={format}>
     <div className="demo-controls">
       <div className="landing-example-tabs" role="group" aria-label="Preview content format">{(Object.keys(examples) as Format[]).map((id) => <button key={id} type="button" aria-pressed={format === id} onClick={() => { setFormat(id); seek(reduced ? DURATION : 0, !reduced); setAnnouncement(`Previewing ${examples[id].label.toLowerCase()}.`); }}><span>{examples[id].number}</span>{examples[id].label}</button>)}</div>
-      <span className="demo-controls__hint"><span /> WATCH THE EDIT. SEE THE DIFFERENCE.</span>
+      <button className="demo-live-button" ref={tryButton} type="button" onClick={() => onTry(format)}>Try live editor <Icon name="arrow" /></button>
     </div>
     <div className="demo-story">
       <div className="demo-story__number" aria-hidden="true">0{chapter + 1}<span>/ 04</span></div>

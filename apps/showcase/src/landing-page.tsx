@@ -1,7 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { BrandMark } from '@visual-html/react';
 import ribbonArtwork from './assets/chrome-ribbon.webp';
 import { EditingDemo } from './editing-demo';
+import type { ProfileId } from './samples';
+
+const EditorPage = lazy(() => import('./editor-page').then((module) => ({ default: module.EditorPage })));
 
 const repositoryUrl = 'https://github.com/kong75/visual-html-editor';
 const installCommand = 'npm install @visual-html/react@next @visual-html/core@next';
@@ -19,7 +22,49 @@ function Wordmark({ footer = false }: { footer?: boolean }) {
   return <a className={`wordmark${footer ? ' wordmark--footer' : ''}`} href="#top" aria-label="Visual HTML home"><BrandMark /><span>visual<span className="wordmark__html">html</span><sup>↗</sup></span></a>;
 }
 
-export function LandingPage() {
+interface LandingProps {
+  hasUnsavedChanges: { current: (() => boolean) | null };
+}
+
+function Playground({ hasUnsavedChanges }: LandingProps) {
+  const [format, setFormat] = useState<ProfileId>('email');
+  const [live, setLive] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const moved = useRef(false);
+
+  useEffect(() => {
+    if (!moved.current) return;
+    toggle.current?.closest('.demo-controls')?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    toggle.current?.focus({ preventScroll: true });
+  }, [live]);
+
+  function open(profile: ProfileId) {
+    moved.current = true;
+    setFormat(profile);
+    setLive(true);
+  }
+
+  function close() {
+    if (hasUnsavedChanges.current?.() &&
+      !window.confirm('Return to the walkthrough and discard your unexported changes?')) return;
+    setLive(false);
+  }
+
+  if (!live) return <EditingDemo initialFormat={format} onTry={open} tryButton={toggle} />;
+  return (
+    <section className="demo-live" aria-label="Live editor">
+      <div className="demo-controls">
+        <p>Click the headline to edit it. Click outside, then choose <strong>Review changes</strong>.</p>
+        <button className="demo-live-button" ref={toggle} type="button" onClick={close}>Back to walkthrough</button>
+      </div>
+      <Suspense fallback={<p role="status">Opening the editor…</p>}>
+        <EditorPage demoProfile={format} hasUnsavedChanges={hasUnsavedChanges} />
+      </Suspense>
+    </section>
+  );
+}
+
+export function LandingPage({ hasUnsavedChanges }: LandingProps) {
   const [copied, setCopied] = useState(false);
   const [copyMessage, setCopyMessage] = useState('');
   const heroRef = useRef<HTMLElement>(null);
@@ -79,8 +124,8 @@ export function LandingPage() {
           <section className="format-strip" aria-label="Supported formats"><span>ONE EDITOR.<br /><b>ENDLESS EXPRESSIONS.</b></span><div><span className="format-strip__icon" aria-hidden="true">↗</span>Emails that connect.</div><div><span className="format-strip__icon" aria-hidden="true">▧</span>Slides that resonate.</div><div><span className="format-strip__icon" aria-hidden="true">⌘</span>Websites with character.</div></section>
 
           <section className="landing-demo section-wrap" id="playground">
-            <div className="section-heading"><div><p className="eyebrow"><span className="section-index">01 /</span> THE CREATIVE WORKSPACE</p><h2>A familiar canvas.<br /><em>An unfamiliar freedom.</em></h2></div><p>Watch an edit, then choose Your turn<br />to open the editor in the same format.</p></div>
-            <EditingDemo />
+            <div className="section-heading"><div><p className="eyebrow"><span className="section-index">01 /</span> THE CREATIVE WORKSPACE</p><h2>A familiar canvas.<br /><em>An unfamiliar freedom.</em></h2></div><p>Choose a format. Watch the walkthrough<br />or try the live editor right here.</p></div>
+            <Playground hasUnsavedChanges={hasUnsavedChanges} />
             <div className="landing-demo__caption"><span><span className="caption-cross" aria-hidden="true">✳</span> Use an existing template or page.</span><a href="#/editor?import=1&amp;profile=web">Open your HTML <Arrow /></a></div>
           </section>
 

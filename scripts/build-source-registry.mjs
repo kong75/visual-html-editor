@@ -69,7 +69,7 @@ for (const relative of files) {
   }
 }
 
-const dependencyNames = ['@base-ui/react', '@visual-html/core', 'lucide-react'];
+const dependencyNames = ['@base-ui/react', '@visual-html/core', 'diff', 'lucide-react'];
 const dependencies = Object.fromEntries(dependencyNames.map((name) => {
   const declared = reactPackage.dependencies[name];
   const version = declared === 'workspace:*' ? `^${rootPackage.version}` : declared;

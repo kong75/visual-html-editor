@@ -22,11 +22,16 @@ function downloadHtml(html: string, filename: string): void {
   URL.revokeObjectURL(url);
 }
 
-export function EditorPage({ hasUnsavedChanges }: { hasUnsavedChanges: { current: (() => boolean) | null } }) {
+interface EditorPageProps {
+  hasUnsavedChanges: { current: (() => boolean) | null };
+  demoProfile?: ProfileId;
+}
+
+export function EditorPage({ hasUnsavedChanges, demoProfile }: EditorPageProps) {
   const initialParams = useMemo(() => new URLSearchParams(window.location.hash.split('?')[1] ?? ''), []);
-  const requestedProfile = initialParams.get('profile');
+  const requestedProfile = demoProfile ?? initialParams.get('profile');
   const [profileId, setProfileId] = useState<ProfileId>(requestedProfile === 'email' || requestedProfile === 'slides' || requestedProfile === 'web' ? requestedProfile : 'email');
-  const [showImportPrompt, setShowImportPrompt] = useState(initialParams.get('import') === '1');
+  const [showImportPrompt, setShowImportPrompt] = useState(!demoProfile && initialParams.get('import') === '1');
   const [controllerState, setControllerState] = useState<ControllerState | null>(null);
   const [deckController, setDeckController] = useState<DeckController | null>(null);
   const [deckSnapshot, setDeckSnapshot] = useState<DeckSnapshot | null>(null);
@@ -269,7 +274,7 @@ export function EditorPage({ hasUnsavedChanges }: { hasUnsavedChanges: { current
 
   return (
     <div className="editor-page" id="editor">
-      <main className="editor-page__workspace">
+      <div className="editor-page__workspace">
         {exportMessage && <div className="editor-page__export" role="status">{exportMessage}</div>}
         {controllerState ? (
           <div className="editor-page__surface">
@@ -292,7 +297,7 @@ export function EditorPage({ hasUnsavedChanges }: { hasUnsavedChanges: { current
             <VisualHtmlEditor
               ref={editorRef}
               controller={controllerState.controller}
-              brandHref="#"
+              brandHref={demoProfile ? undefined : "#"}
               onPendingEditChange={setPendingEdit}
               documentTitle={controllerState.profileId === 'slides' ? deckSnapshot?.deck.title ?? 'HTML Deck' : selected.profile.label}
               toolbarContent={profileSwitcher}
@@ -311,7 +316,7 @@ export function EditorPage({ hasUnsavedChanges }: { hasUnsavedChanges: { current
             <small>Loading the source-first editing surface…</small>
           </div>
         )}
-      </main>
+      </div>
     </div>
   );
 }

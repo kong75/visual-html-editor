@@ -24,6 +24,32 @@ function nodeByTag(controller: EditorController, tagName: string) {
 }
 
 describe('EditorController', () => {
+  it('compares against imported source without marking the import as saved', async () => {
+    const controller = await create();
+    const imported = '<h1>Imported</h1>';
+    expect(controller.getSourceBaseline()).toBe(documentHtml);
+    await controller.replaceSource(imported, { recordHistory: true, createCheckpoint: false });
+    expect(controller.getSourceBaseline()).toBe(imported);
+    expect(controller.getSnapshot().dirty).toBe(true);
+    await controller.dispatch({ type: 'applySource', source: '<h1>Changed</h1>' });
+    expect(controller.getSourceBaseline()).toBe(imported);
+    await controller.undo();
+    await controller.undo();
+    expect(controller.getSourceBaseline()).toBe(documentHtml);
+    expect(controller.getSnapshot().dirty).toBe(false);
+    await controller.redo();
+    expect(controller.getSourceBaseline()).toBe(imported);
+    await controller.redo();
+    controller.createCheckpoint();
+    expect(controller.getSourceBaseline()).toBe('<h1>Changed</h1>');
+    await controller.undo();
+    expect(controller.getSourceBaseline()).toBe('<h1>Changed</h1>');
+    await controller.undo();
+    expect(controller.getSourceBaseline()).toBe('<h1>Changed</h1>');
+    await controller.replaceSource('<h1>New session</h1>');
+    expect(controller.getSourceBaseline()).toBe('<h1>New session</h1>');
+  });
+
   it('keeps snapshot identity stable until observable state changes', async () => {
     const controller = await create();
     const initial = controller.getSnapshot();

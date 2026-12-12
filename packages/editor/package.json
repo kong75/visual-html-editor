@@ -1,6 +1,6 @@
 {
   "name": "@visual-html/editor",
-  "version": "0.1.0-alpha.1",
+  "version": "0.1.0-alpha.2",
   "description": "Open a local HTML file in Visual HTML Editor with one command.",
   "license": "MIT",
   "keywords": [
@@ -46,7 +46,7 @@
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "typescript": "^7.0.2",
-    "vite": "^8.3.0"
+    "vite": "^8.3.3"
   },
   "repository": {
     "type": "git",

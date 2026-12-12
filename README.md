@@ -8,6 +8,8 @@ Visual HTML brings visual editing to the HTML your product already has. Let user
 
 ## See it in action
 
+[Try the live editor](https://kong75.github.io/visual-html-editor/#playground). Choose a format and select **Try live editor**. Edit a heading, click outside it and choose **Review changes** to see which HTML lines changed. Export a copy before leaving the example.
+
 **Email templates** — Rewrite and restyle content directly, then see the clean HTML behind it.
 
 ![Animated Visual HTML email editing demo showing direct text editing, typography and spacing controls, and the resulting HTML.](./docs/images/readme-demos/email.webp)
