@@ -1,7 +1,7 @@
 {
   "name": "visual-html-editor-workspace",
   "private": true,
-  "version": "0.1.0-alpha.1",
+  "version": "0.1.0-alpha.2",
   "packageManager": "pnpm@12.4.1",
   "engines": {
     "node": "^22.18.0 || >=24.11.0"

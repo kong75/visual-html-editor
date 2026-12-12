@@ -4,15 +4,21 @@ See the [versioning policy](./docs/versioning.md) for prerelease compatibility.
 
 ## Unreleased
 
+## 0.1.0-alpha.2 - 2026-12-12
+
 - Try the real editor inside the landing page with the selected format and a warning before leaving unsaved work.
 - Review draft or committed HTML changes in the editor. Core exposes `getSourceBaseline()` for custom comparisons.
-
 - Show validation messages during import and export, and jump to affected HTML from the issue list.
 - Warn before leaving unexported showcase work, checkpoint downloads, and clear stale export messages.
 - Let users choose an import profile before opening a file. Fix the Web sample’s export and mobile layout.
 - Support keyboard navigation between showcase profiles and connect host tabs to the editor with `workspacePanel`.
 - Protect unapplied source edits and report local typing or source drafts to React hosts through `onPendingEditChange`.
 - Export `BrandMark` from `@visual-html/react` so host applications can share the mark through the public package entry point.
+- Update development dependencies and restore the mutation and browser test workflows.
+
+### Upgrading
+
+Use `npm install @visual-html/core@next @visual-html/react@next` in React applications. Use matching versions of all Visual HTML packages. Existing applications that installed editable source should upgrade core, run `npx @visual-html/editor@next diff editor`, then run `npx @visual-html/editor@next update editor` and reconcile any local changes. The new source comparison uses the BSD-licensed `diff` package, which the installer adds to the application.
 
 ## 0.1.0-alpha.1 - 2026-09-15
 

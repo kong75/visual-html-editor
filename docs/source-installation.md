@@ -23,6 +23,8 @@ import { HtmlEditor } from './components/visual-html-editor';
 
 `add` records source hashes in `.visual-html/registry-lock.json`. The lock contains no application data and should be committed so future registry versions can distinguish upstream changes from local edits.
 
+When upgrading from alpha.1, first update `@visual-html/core` to the same release as the CLI. The comparison view needs `getSourceBaseline()`. The installer adds `diff` for line and word comparisons.
+
 Inspect an installation before updating it:
 
 ```bash
