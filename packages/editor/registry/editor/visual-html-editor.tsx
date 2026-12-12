@@ -255,8 +255,8 @@ export const VisualHtmlEditor = forwardRef<VisualHtmlEditorHandle, VisualHtmlEdi
         profile={editorSnapshot.profile} aspect={layout.aspect} setAspectId={layout.setAspectId}
         htmlImportButtonRef={htmlImportButtonRef} htmlInputRef={htmlInputRef} imageInputRef={imageInputRef}
         exportHtml={exportHtml} importAdapter={importAdapter} prepareHtmlImport={prepareHtmlImport} handleImage={handleImage}
-        mode={mode} sourcePending={sourcePending} canUndo={!readOnly && !sourcePending && (snapshot.canUndo || textEditing.textHistoryState.canUndo)}
-        canRedo={!readOnly && !sourcePending && (snapshot.canRedo || textEditing.textHistoryState.canRedo)} openSource={() => void openSource()} returnToCanvas={returnToCanvas}
+        mode={mode} sourcePending={sourcePending} canUndo={!readOnly && mode === 'visual' && (snapshot.canUndo || textEditing.textHistoryState.canUndo)}
+        canRedo={!readOnly && mode === 'visual' && (snapshot.canRedo || textEditing.textHistoryState.canRedo)} openSource={() => void openSource()} returnToCanvas={returnToCanvas}
         runHistory={textEditing.runtime.runHistory} preserveActiveTextEdit={(event) => { if (textEditing.runtime.activeRichTextEditRef.current) event.preventDefault(); }}
         onImage={() => imageInputRef.current?.click()} />
 

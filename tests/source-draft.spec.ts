@@ -18,6 +18,9 @@ test('keeps a source draft until Apply or Cancel, including when selecting a lay
   await expect(page.frameLocator('iframe[title="Visual HTML canvas"]').locator('h1')).toHaveText('Keep this draft');
   await expect(status).toHaveText('Unsaved changes');
   await page.getByRole('button', { name: 'Source', exact: true }).click();
+  // Document history must not change the underlying document behind a clean source view.
+  await expect(page.getByRole('button', { name: 'Undo', exact: true })).toBeDisabled();
+  await expect(status).toHaveText('Unsaved changes');
   await source.fill('Discard this change');
   await page.getByRole('button', { name: 'Cancel', exact: true }).click();
   await page.getByRole('button', { name: 'Source', exact: true }).click();
