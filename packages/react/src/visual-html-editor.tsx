@@ -1,6 +1,7 @@
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { Check } from 'lucide-react';
 import type { SourceRange } from '@visual-html/core';
+import { SourceChanges } from './workspace/source-changes.js';
 import { ValidationSummary } from './workspace/validation-summary.js';
 import type { VisualHtmlEditorHandle, VisualHtmlEditorProps } from './editor-types.js';
 import type { ElementBehaviorResolver } from './element-behavior.js';
@@ -245,6 +246,8 @@ export const VisualHtmlEditor = forwardRef<VisualHtmlEditorHandle, VisualHtmlEdi
     }
   }), [commitPendingEdits, controller, editorSnapshot.profile.capabilities.importHtml, readOnly, sourcePending, textEditing.runtime]);
 
+  const comparison = sourcePending ? snapshot.html : controller.getSourceBaseline();
+  const currentHtml = sourcePending ? sourceDraft : snapshot.html;
   const panelProps = workspacePanel
     ? { id: workspacePanel.id, role: 'tabpanel', 'aria-labelledby': workspacePanel.labelledBy }
     : {};
@@ -289,7 +292,9 @@ export const VisualHtmlEditor = forwardRef<VisualHtmlEditorHandle, VisualHtmlEdi
       </div>
       <footer className="vhe-status">
         <span className="vhe-status__save" data-dirty={dirty}><i />{sourcePending ? 'Unapplied source changes' : dirty ? 'Unsaved changes' : 'Saved checkpoint'}</span>
-        <span className="vhe-status__hint">{readOnly ? 'Read-only preview' : 'Your canvas. Your source. Your control.'}</span>
+        {editorSnapshot.profile.capabilities.editSource && currentHtml !== comparison
+          ? <SourceChanges key={controller.id} before={comparison} after={currentHtml} draft={sourcePending} />
+          : <span className="vhe-status__hint">{readOnly ? 'Read-only preview' : 'Your canvas. Your source. Your control.'}</span>}
         <ValidationSummary issues={snapshot.issues} sourcePending={sourcePending}
           showSource={editorSnapshot.profile.capabilities.editSource ? openSource : undefined} />
       </footer>

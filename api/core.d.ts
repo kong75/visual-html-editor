@@ -20,6 +20,7 @@ export declare class EditorController {
     private history;
     private historyCursor;
     private checkpoint;
+    private sourceBaseline;
     private keyCounter;
     private snapshot;
     private listeners;
@@ -42,6 +43,8 @@ export declare class EditorController {
     getSnapshot(): EditorSnapshot;
     getNode(key: string): ParsedNode | undefined;
     setProfile(profile: EditorProfile): void;
+    /** HTML at load, replacement or checkpoint, for comparing edits without changing dirty state. */
+    getSourceBaseline(): string;
     createCheckpoint(): void;
     dispatch(command: EditorCommand, baseRevision?: number): Promise<CommandResult>;
     undo(): Promise<CommandResult>;

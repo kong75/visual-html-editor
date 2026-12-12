@@ -26,6 +26,7 @@ interface HistoryEntry {
   description: string;
   forwardPatches: SourcePatch[];
   inversePatches: SourcePatch[];
+  replacement?: { before: string; after: string; checkpointRevision: number };
 }
 
 interface ObservableState {
@@ -66,6 +67,7 @@ export class EditorController {
   private history: HistoryEntry[] = [];
   private historyCursor = -1;
   private checkpoint: WorkspaceSnapshot;
+  private sourceBaseline: string;
   private keyCounter = 0;
   private snapshot: EditorSnapshot | null = null;
   private listeners = new Set<() => void>();
@@ -75,6 +77,7 @@ export class EditorController {
     controllerCounter += 1;
     this.id = `vhe-editor-${controllerCounter.toString(36)}`;
     this.workspace = createWorkspace(options.html);
+    this.sourceBaseline = options.html;
     this.checkpoint = this.workspace;
     this.profile = options.profile;
     this.index = this.parse();
@@ -162,6 +165,11 @@ export class EditorController {
     command?: EditorCommand
   ): void {
     const after = this.captureState();
+    // Imported HTML starts its own comparison even though it is still unsaved.
+    // Undoing to the checkpoint restores that original comparison as well.
+    if (kind === 'source-replacement' || !after.dirty) {
+      this.sourceBaseline = this.workspace.files.get(this.workspace.entryFileId)!.content;
+    }
     this.emit();
     this.emitEvent('transactionCommitted', {
       type: 'transactionCommitted',
@@ -289,8 +297,14 @@ export class EditorController {
     this.publishObservableChanges(before, after);
   }
 
+  /** HTML at load, replacement or checkpoint, for comparing edits without changing dirty state. */
+  getSourceBaseline(): string {
+    return this.sourceBaseline;
+  }
+
   createCheckpoint(): void {
     const before = this.captureState();
+    this.sourceBaseline = this.getSnapshot().html;
     this.checkpoint = this.workspace;
     const after = this.captureState();
     if (before.dirty === after.dirty) return;
@@ -332,6 +346,9 @@ export class EditorController {
     const before = this.captureState();
     const applied = this.applyPatches(entry.inversePatches, `Undo: ${entry.description}`);
     if (!applied.result.ok) return applied.result;
+    if (entry.replacement?.checkpointRevision === this.checkpoint.revision) {
+      this.sourceBaseline = entry.replacement.before;
+    }
     this.historyCursor -= 1;
     this.publishTransaction(before, 'undo', applied.result.description, entry.inversePatches);
     return applied.result;
@@ -345,6 +362,9 @@ export class EditorController {
     const before = this.captureState();
     const applied = this.applyPatches(entry.forwardPatches, `Redo: ${entry.description}`);
     if (!applied.result.ok) return applied.result;
+    if (entry.replacement?.checkpointRevision === this.checkpoint.revision) {
+      this.sourceBaseline = entry.replacement.after;
+    }
     this.historyCursor += 1;
     this.publishTransaction(before, 'redo', applied.result.description, entry.forwardPatches);
     return applied.result;
@@ -408,7 +428,8 @@ export class EditorController {
         this.history.push({
           description,
           forwardPatches: [patch],
-          inversePatches: applied.inversePatches
+          inversePatches: applied.inversePatches,
+          replacement: { before: this.sourceBaseline, after: html, checkpointRevision: this.checkpoint.revision }
         });
         this.historyCursor = this.history.length - 1;
         if (options.createCheckpoint) this.checkpoint = this.workspace;

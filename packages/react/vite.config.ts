@@ -15,7 +15,7 @@ export default defineConfig({
       cssFileName: 'styles'
     },
     rollupOptions: {
-      external: ['react', 'react-dom', 'react/jsx-runtime', '@visual-html/core', '@visual-html/deck', 'lucide-react', /^@base-ui\/react/]
+      external: ['react', 'react-dom', 'react/jsx-runtime', '@visual-html/core', '@visual-html/deck', 'lucide-react', 'diff', /^@base-ui\/react/]
     }
   }
 });

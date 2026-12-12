@@ -4,6 +4,8 @@ See the [versioning policy](./docs/versioning.md) for prerelease compatibility.
 
 ## Unreleased
 
+- Review draft or committed HTML changes in the editor. Core exposes `getSourceBaseline()` for custom comparisons.
+
 - Show validation messages during import and export, and jump to affected HTML from the issue list.
 - Warn before leaving unexported showcase work, checkpoint downloads, and clear stale export messages.
 - Let users choose an import profile before opening a file. Fix the Web sample’s export and mobile layout.

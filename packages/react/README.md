@@ -60,6 +60,8 @@ Use `elementBehaviorResolvers` to override semantic labels and whether a source 
 
 React and React DOM are peer dependencies. Create the document controller with `@visual-html/core` and keep it stable for the lifetime of the editing session.
 
+When the profile allows source editing, **Review changes** shows HTML edits since load, import or checkpoint. While editing a draft it compares with the last applied HTML. The preview is read-only and limits large comparisons. Opening it never saves or applies edits.
+
 ## Compatibility and guides
 
 React and React DOM support `^18.2.0 || ^19.0.0`; keep their versions aligned. Import `@visual-html/react/styles.css` in the host application.

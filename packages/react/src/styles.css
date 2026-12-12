@@ -572,6 +572,24 @@
 .vhe-issues li { padding: 14px 0; border-top: 1px solid var(--vhe-border); }
 .vhe-issues li strong { color: #814109; font-size: 11px; text-transform: uppercase; }
 .vhe-issues p { margin: 5px 0 10px; }
+.vhe-changes__trigger { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 30px; border: 0; background: transparent; color: #5b368e; font: inherit; font-weight: 600; }
+.vhe-changes__trigger:hover { text-decoration: underline; text-underline-offset: 3px; }
+.vhe-changes__trigger:focus-visible { outline: 2px solid var(--vhe-accent); }
+.vhe-changes { width: min(760px, 94vw); text-align: left; font-weight: 400; }
+.vhe-changes p { color: var(--vhe-muted); margin: 0 0 14px; }
+.vhe-changes__list { display: grid; overflow: hidden; border: 1px solid var(--vhe-border); border-radius: 9px; }
+.vhe-changes__list > div { min-width: 0; padding: 13px 16px; }
+.vhe-changes__list > div + div { border-top: 1px solid var(--vhe-border); }
+.vhe-changes__list span { display: block; font-size: 11px; font-weight: 600; }
+.vhe-changes__list pre { margin: 6px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.6 Consolas, monospace; }
+.vhe-changes__removed { background: #fff3f2; color: #822c36; }
+.vhe-changes__added { background: #effaf4; color: #165938; }
+.vhe-changes__list mark { color: inherit; font-weight: 600; background: #ffcfcf; }
+.vhe-changes__added mark { background: #bdeed1; }
+@media (max-width: 560px) {
+  .vhe-root .vhe-status { flex-wrap: wrap; gap: 0 8px; }
+  .vhe-changes__trigger { margin-inline: auto; }
+}
 .vhe-issues .vhe-button:focus-visible { outline: 2px solid var(--vhe-accent); }
 @media (max-width: 1200px) and (min-width: 901px) {
   .vhe-toolbar { gap: 10px; padding-inline: 14px; }
